@@ -192,6 +192,10 @@ def panel(request, section="dashboard"):
             if request.method == "POST":
                 action = request.POST.get("acao", "salvar")
                 if action == "senha_temporaria" and section == "clientes" and obj:
+                    # Quem gera a senha consegue entrar na conta do cliente:
+                    # por isso só o administrador principal pode fazer isso.
+                    if not request.user.is_superuser:
+                        raise PermissionDenied
                     temporary = secrets.token_urlsafe(16)
                     obj.set_password(temporary)
                     obj.deve_trocar_senha = True

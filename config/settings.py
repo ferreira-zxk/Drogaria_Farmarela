@@ -66,6 +66,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "contas.middleware.PasswordChange",
+    "contas.middleware.PainelInativo",
 ]
 TEMPLATES = [
     {
@@ -135,3 +136,21 @@ EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "farmarela@localhost")
 PASSWORD_RESET_TIMEOUT = 3600
+
+# Painel: a sessão de administrador expira depois deste tempo sem uso (segundos).
+ADMIN_INATIVIDADE = int(os.getenv("ADMIN_INATIVIDADE", "7200"))
+
+# Registro de erros no log do servidor (no Render: aba Logs).
+# Sem isto, com DEBUG desligado o Django só envia os erros 500 por e-mail
+# para ADMINS, que está vazio, e o motivo da falha se perdia.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"simples": {"format": "{asctime} {levelname} {name}: {message}", "style": "{"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "simples"}},
+    "root": {"handlers": ["console"], "level": "WARNING"},
+    "loggers": {
+        "django": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+        "django.request": {"handlers": ["console"], "level": "ERROR", "propagate": False},
+    },
+}

@@ -118,3 +118,44 @@ class AdminLoginByEmail(TestCase):
         Pessoa.objects.create_user("x" * 32, "ana@example.org", "UmaSenha!48")
         r = self.client.post("/admin/login.php", {"identificador": "ana@example.org", "senha": "UmaSenha!48"})
         self.assertEqual(r.status_code, 200)
+
+
+class Endurecimento(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.owner = Pessoa.objects.create_superuser("chefe", "chefe@example.org", "Initial!456")
+        cls.operador = Pessoa.objects.create_user("operador2", "op@example.org", "Inicial!123", is_staff=True)
+        cls.customer = Pessoa.objects.create_user("cli9", "cli9@example.org", "Inicial!123")
+
+    def test_senha_temporaria_so_para_principal(self):
+        self.client.force_login(self.operador)
+        url = f"/admin/clientes.php?id={self.customer.pk}"
+        self.assertNotContains(self.client.get(url), "Gerar senha temporária")
+        self.assertEqual(self.client.post(url, {"acao": "senha_temporaria"}).status_code, 403)
+        self.customer.refresh_from_db()
+        self.assertTrue(self.customer.check_password("Inicial!123"))
+        self.client.force_login(self.owner)
+        self.assertContains(self.client.get(url), "Gerar senha temporária")
+
+    def test_painel_expira_por_inatividade_e_cliente_nao(self):
+        from django.conf import settings
+
+        self.client.force_login(self.operador)
+        self.client.get("/admin/")
+        self.assertEqual(self.client.session.get_expiry_age(), settings.ADMIN_INATIVIDADE)
+        self.client.logout()
+        self.client.force_login(self.customer)
+        self.client.get("/minha-conta.php")
+        self.assertTrue(self.client.session.get_expire_at_browser_close())
+
+    def test_erro_500_fica_registrado_no_log(self):
+        from unittest.mock import patch
+
+        from django.test import Client
+
+        cliente = Client(raise_request_exception=False)
+        with patch("catalogo.views.active", side_effect=RuntimeError("falha de teste")):
+            with self.assertLogs("django.request", level="ERROR") as log:
+                resposta = cliente.get("/sobre.php")
+        self.assertEqual(resposta.status_code, 500)
+        self.assertIn("falha de teste", "\n".join(log.output))

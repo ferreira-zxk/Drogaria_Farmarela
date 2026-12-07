@@ -1,0 +1,17 @@
+# Avisa (com pull request) quando sair atualização das bibliotecas,
+# principalmente as de segurança. Os testes do workflow rodam em cada PR.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
