@@ -1,4 +1,5 @@
 import hmac
+import ipaddress
 import json
 import os
 from datetime import timedelta
@@ -27,12 +28,30 @@ from .forms import Login, Profile, Signup
 from .models import Favorito, Item, Pessoa, Tentativa
 
 
+def client_ip(request):
+    """IP de quem está acessando, mesmo atrás do proxy do Render.
+
+    No Render, REMOTE_ADDR é sempre o IP interno do proxy, igual para todos os
+    visitantes. Por isso, atrás do proxy (TRUST_PROXY_HTTPS=1), usamos o IP que
+    o próprio proxy informa: CF-Connecting-IP (Cloudflare, na frente do Render)
+    ou a ÚLTIMA entrada do X-Forwarded-For. As anteriores podem ter sido
+    enviadas pelo próprio visitante, então não servem.
+    """
+    if getattr(settings, "TRUST_PROXY", False):
+        candidates = [
+            request.META.get("HTTP_CF_CONNECTING_IP", ""),
+            request.META.get("HTTP_X_FORWARDED_FOR", "").split(",")[-1],
+        ]
+        for value in candidates:
+            try:
+                return str(ipaddress.ip_address(value.strip()))
+            except ValueError:
+                continue
+    return request.META.get("REMOTE_ADDR", "")
+
+
 def limited(request, group, identity=""):
-    keys = [
-        group
-        + ":"
-        + salted_hmac(group, request.META.get("REMOTE_ADDR", "")).hexdigest()
-    ]
+    keys = [group + ":" + salted_hmac(group, client_ip(request)).hexdigest()]
     if identity:
         keys.append(group + ":id:" + salted_hmac(group, identity.lower()).hexdigest())
     blocked = False
@@ -161,6 +180,7 @@ def password(request):
         u.deve_trocar_senha = False
         u.save()
         update_session_auth_hash(request, u)
+        messages.success(request, "Senha alterada.")
         return redirect("/admin/dashboard.php" if u.is_staff else "/minha-conta.php")
     return form_page(request, form, "Alterar senha")
 

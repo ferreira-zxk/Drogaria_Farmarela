@@ -66,6 +66,7 @@ class Oferta(models.Model):
                     data_fim__gte=models.F("data_inicio"), preco_promocional__gt=0
                 ),
                 name="oferta_datas_preco",
+                violation_error_message="O último dia da oferta não pode ser antes do primeiro.",
             )
         ]
 

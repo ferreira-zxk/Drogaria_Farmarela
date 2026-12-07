@@ -22,7 +22,7 @@ from django.views.decorators.http import require_http_methods
 from catalogo.models import Banner, Categoria, Configuracao, Oferta, Produto
 from contas.models import Pessoa, Tentativa
 
-from .forms import BannerForm, Operator, ProductForm, StoreForm
+from .forms import BannerForm, OfertaForm, Operator, ProductForm, StoreForm
 from .models import Atividade
 
 SECTIONS = {
@@ -43,23 +43,7 @@ RESOURCES = {
         Categoria,
         forms.modelform_factory(Categoria, fields=("id", "nome", "emoji", "ordem")),
     ),
-    "ofertas": (
-        Oferta,
-        forms.modelform_factory(
-            Oferta,
-            fields=(
-                "produto",
-                "preco_promocional",
-                "data_inicio",
-                "data_fim",
-                "status",
-            ),
-            widgets={
-                k: forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"})
-                for k in ("data_inicio", "data_fim")
-            },
-        ),
-    ),
+    "ofertas": (Oferta, OfertaForm),
     "banners": (Banner, BannerForm),
     "usuarios": (Pessoa, Operator),
     "clientes": (

@@ -171,3 +171,13 @@ body { background: var(--neutro-bg); }
   .busca-clientes { flex-basis: 100%; }
   .btn-exportar { width: 100%; }
 }
+
+/* Formulários do painel: campos nunca passam da largura do cartão (celular) */
+.form-painel textarea, .form-painel input[type=file] { width: 100%; max-width: 100%; box-sizing: border-box; }
+.form-painel select, .form-painel input { max-width: 100%; box-sizing: border-box; }
+.form-painel textarea { min-height: 120px; resize: vertical; }
+.form-painel .helptext { display: block; font-size: 0.78rem; font-weight: 400; color: var(--tinta-suave); margin-top: 2px; }
+/* Tema escuro: avisos de erro legíveis */
+[data-tema=escuro] .aviso-erro { background: #4a1f22; color: #ffd2cd; }
+[data-tema=escuro] .form-painel .errorlist { color: var(--alerta); }
+[data-tema=escuro] .form-painel [aria-invalid=true] { border-color: var(--alerta); }

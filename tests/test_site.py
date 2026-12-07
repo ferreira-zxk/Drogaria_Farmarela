@@ -222,6 +222,84 @@ class StoreTests(TestCase):
             )
         self.assertEqual(response.status_code, 429)
 
+    def test_limiter_separa_visitantes_atras_do_proxy(self):
+        # No Render todos chegam com o mesmo REMOTE_ADDR (o proxy). Um visitante
+        # que esgota as tentativas não pode bloquear o login dos outros.
+        from django.test import override_settings
+
+        with override_settings(TRUST_PROXY=True):
+            for i in range(41):
+                self.client.post(
+                    "/entrar.php",
+                    {"identificador": f"ninguem{i}@example.org", "senha": "x"},
+                    REMOTE_ADDR="10.0.0.5",
+                    HTTP_X_FORWARDED_FOR="1.1.1.1, 203.0.113.7",
+                )
+            bloqueado = self.client.post(
+                "/entrar.php",
+                {"identificador": "outro@example.org", "senha": "x"},
+                REMOTE_ADDR="10.0.0.5",
+                HTTP_X_FORWARDED_FOR="203.0.113.7",
+            )
+            self.assertEqual(bloqueado.status_code, 429)
+            # Trocar a primeira entrada do X-Forwarded-For não engana o limite.
+            forjado = self.client.post(
+                "/entrar.php",
+                {"identificador": "outro@example.org", "senha": "x"},
+                REMOTE_ADDR="10.0.0.5",
+                HTTP_X_FORWARDED_FOR="9.9.9.9, 203.0.113.7",
+            )
+            self.assertEqual(forjado.status_code, 429)
+            outro_visitante = self.client.post(
+                "/entrar.php",
+                {"identificador": "outro@example.org", "senha": "x"},
+                REMOTE_ADDR="10.0.0.5",
+                HTTP_X_FORWARDED_FOR="198.51.100.20",
+            )
+            self.assertEqual(outro_visitante.status_code, 200)
+
+    def test_painel_aceita_preco_com_virgula(self):
+        # "12,90" chegava como 1290 com <input type="number">. Agora o campo é texto
+        # e a conversão é feita no servidor, no formato brasileiro.
+        from decimal import Decimal
+
+        self.client.force_login(self.staff)
+        r = self.client.get(f"/admin/produtos.php?id={self.p.pk}")
+        self.assertContains(r, 'inputmode="decimal"')
+        self.assertNotContains(r, 'name="preco_normal" step')
+        data = {
+            "nome": self.p.nome,
+            "categoria": self.p.categoria_id,
+            "descricao": "",
+            "preco_normal": "12,90",
+            "ativo": "on",
+        }
+        self.client.post(f"/admin/produtos.php?id={self.p.pk}", data)
+        self.p.refresh_from_db()
+        self.assertEqual(self.p.preco_normal, Decimal("12.90"))
+        self.assertContains(
+            self.client.post(f"/admin/produtos.php?id={self.p.pk}", dict(data, preco_normal="abc")),
+            "Digite um valor como 19,90.",
+        )
+        hoje = timezone.localdate()
+        oferta = {
+            "produto": self.p.pk,
+            "preco_promocional": "9,90",
+            "data_inicio": hoje + timedelta(days=40),
+            "data_fim": hoje + timedelta(days=30),
+            "status": "ativo",
+        }
+        r = self.client.post("/admin/ofertas.php?novo=1", oferta)
+        self.assertContains(r, "O último dia da oferta não pode ser antes do primeiro.")
+        self.assertNotContains(r, "oferta_datas_preco")
+        oferta["data_fim"] = hoje + timedelta(days=45)
+        self.client.post("/admin/ofertas.php?novo=1", oferta)
+        self.assertTrue(
+            Oferta.objects.filter(produto=self.p, preco_promocional=Decimal("9.90")).exists()
+        )
+        r = self.client.get("/admin/banners.php?novo=1")
+        self.assertContains(r, "assets/img/banners/ofertas-do-dia-azul.webp")
+
     def test_staff_permissions_and_dashboard(self):
         self.client.force_login(self.staff)
         self.assertEqual(self.client.get("/admin/usuarios.php").status_code, 403)

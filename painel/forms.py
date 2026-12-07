@@ -1,4 +1,5 @@
 import re
+from decimal import Decimal
 from io import BytesIO
 from uuid import uuid4
 
@@ -8,11 +9,37 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
+from django.utils.formats import number_format
 from PIL import Image, ImageOps
 
 from catalogo.catalog import external
-from catalogo.models import Banner, Produto
+from catalogo.models import Banner, Oferta, Produto
 from contas.models import Pessoa
+
+
+def campo_preco(label, help_text=""):
+    """Preço digitado do jeito brasileiro: "19,90" (também aceita "19.90").
+
+    Não usa <input type="number">: nele a vírgula é descartada por vários
+    navegadores, e "12,90" chegava ao servidor como 1290, sem aviso.
+    Com localize=True o Django converte a vírgula decimal (LANGUAGE_CODE pt-br).
+    """
+    return forms.DecimalField(
+        label=label,
+        help_text=help_text,
+        max_digits=10,
+        decimal_places=2,
+        min_value=Decimal("0.01"),
+        localize=True,
+        error_messages={
+            "invalid": "Digite um valor como 19,90.",
+            "min_value": "O valor precisa ser maior que zero.",
+            "max_decimal_places": "Use no máximo dois dígitos depois da vírgula.",
+        },
+        widget=forms.TextInput(
+            attrs={"inputmode": "decimal", "placeholder": "Ex.: 19,90", "autocomplete": "off"}
+        ),
+    )
 
 
 def raster(file):
@@ -42,7 +69,11 @@ class Picture(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         directory = "produtos" if self._meta.model == Produto else "banners"
-        names = sorted((settings.BASE_DIR / "assets/img" / directory).glob("*.svg"))
+        names = sorted(
+            p
+            for p in (settings.BASE_DIR / "assets/img" / directory).iterdir()
+            if p.suffix.lower() in {".svg", ".webp", ".png", ".jpg", ".jpeg"}
+        )
         self.fields["galeria"].choices = [("", "Manter imagem")] + [
             ("assets/img/" + directory + "/" + p.name, p.stem) for p in names
         ]
@@ -66,10 +97,47 @@ class Picture(forms.ModelForm):
 
 
 class ProductForm(Picture):
+    preco_normal = campo_preco("Preço normal (R$)")
+
     class Meta:
         model = Produto
         fields = ("nome", "categoria", "descricao", "preco_normal", "destaque", "ativo")
         labels = {"descricao": "Descrição", "preco_normal": "Preço normal"}
+
+
+class ProdutoComPreco(forms.ModelChoiceField):
+    def label_from_instance(self, obj):
+        texto = f"{obj.nome} · R$ {number_format(obj.preco_normal, 2, use_l10n=True)}"
+        return texto if obj.ativo else texto + " (inativo)"
+
+
+class OfertaForm(forms.ModelForm):
+    produto = ProdutoComPreco(
+        queryset=Produto.objects.order_by("nome", "pk"),
+        label="Produto",
+        empty_label="Selecione um produto do catálogo",
+        help_text="O valor ao lado do nome é o preço normal do produto.",
+    )
+    preco_promocional = campo_preco(
+        "Preço da oferta (R$)",
+        "Valor que o cliente vai pagar. Precisa ser menor que o preço normal.",
+    )
+
+    class Meta:
+        model = Oferta
+        fields = ("produto", "preco_promocional", "data_inicio", "data_fim", "status")
+        labels = {
+            "data_inicio": "Primeiro dia da oferta",
+            "data_fim": "Último dia da oferta",
+            "status": "Exibição no catálogo",
+        }
+        help_texts = {
+            "data_fim": "Para uma oferta de um dia só, use a mesma data nos dois campos."
+        }
+        widgets = {
+            k: forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"})
+            for k in ("data_inicio", "data_fim")
+        }
 
 
 class BannerForm(Picture):
@@ -145,8 +213,15 @@ class StoreForm(forms.Form):
     instagram = forms.URLField(required=False)
     facebook = forms.URLField(required=False)
     mapa_embed = forms.URLField(required=False, label="Mapa incorporado do Google")
-    loja_latitude = forms.DecimalField(min_value=-90, max_value=90, required=False)
-    loja_longitude = forms.DecimalField(min_value=-180, max_value=180, required=False)
+    # Texto em vez de number: aceita "-10,6515" com vírgula (ver campo_preco).
+    loja_latitude = forms.DecimalField(
+        min_value=-90, max_value=90, required=False, localize=True,
+        widget=forms.TextInput(attrs={"inputmode": "text", "placeholder": "Ex.: -10,6515535"}),
+    )
+    loja_longitude = forms.DecimalField(
+        min_value=-180, max_value=180, required=False, localize=True,
+        widget=forms.TextInput(attrs={"inputmode": "text", "placeholder": "Ex.: -51,5699197"}),
+    )
     razao_social = forms.CharField(label="Razão social", max_length=180, required=False)
     cnpj = forms.CharField(max_length=18, required=False)
     email_privacidade = forms.EmailField(required=False)

@@ -9,7 +9,10 @@ from django.core.validators import URLValidator
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 PRODUCTION = os.getenv("ENVIRONMENT") == "production"
-DEBUG = not PRODUCTION
+# Nunca liga o modo de depuração no Render, mesmo se ENVIRONMENT faltar
+# (o Render define RENDER=true em todo serviço). A página de erro do modo
+# de depuração mostra configurações e trechos de código para qualquer visitante.
+DEBUG = not PRODUCTION and os.getenv("RENDER") != "true"
 SECRET_KEY = os.environ["SECRET_KEY"]
 if not SECRET_KEY or PRODUCTION and (len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 5):
     raise ValueError(
@@ -100,7 +103,8 @@ if os.getenv("MIDIAS_NO_BANCO") == "1":
 SECURE_SSL_REDIRECT = SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = PRODUCTION
 SECURE_HSTS_SECONDS = 31536000 if PRODUCTION else 0
 SECURE_HSTS_INCLUDE_SUBDOMAINS = SECURE_HSTS_PRELOAD = PRODUCTION
-if os.getenv("TRUST_PROXY_HTTPS") == "1":
+TRUST_PROXY = os.getenv("TRUST_PROXY_HTTPS") == "1"
+if TRUST_PROXY:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_HTTPONLY = True
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
