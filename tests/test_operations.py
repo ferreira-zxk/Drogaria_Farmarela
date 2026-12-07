@@ -1,0 +1,105 @@
+from datetime import timedelta
+from urllib.parse import urlsplit
+
+from django.core.management import call_command
+from django.test import TestCase
+from django.utils import timezone
+
+from catalogo.models import Banner, Configuracao
+from contas.models import Pessoa
+from painel.models import Atividade
+
+
+class Operations(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.owner = Pessoa.objects.create_superuser(
+            "dono", "dono@example.org", "Initial!456"
+        )
+        cls.customer = Pessoa.objects.create_user(
+            "cliente", "cliente@example.org", "Inicial!123", aceita_marketing=True
+        )
+        cls.other = Pessoa.objects.create_user(
+            "segundo", "segundo@example.org", "Inicial!123"
+        )
+
+    def setUp(self):
+        self.client.force_login(self.owner)
+
+    def test_opt_in_export_and_unsubscribe(self):
+        response = self.client.get("/admin/clientes-exportar.php")
+        content = response.content.decode("utf-8-sig")
+        self.assertIn(self.customer.email, content)
+        self.assertNotIn(self.other.email, content)
+        url = urlsplit(content.splitlines()[1].split(";")[-1])
+        self.client.logout()
+        self.client.post(url.path + "?" + url.query)
+        self.customer.refresh_from_db()
+        self.assertFalse(self.customer.aceita_marketing)
+
+    def test_customer_activation_and_assisted_reset(self):
+        url = f"/admin/clientes.php?id={self.customer.pk}"
+        response = self.client.post(url, {"acao": "senha_temporaria"})
+        self.customer.refresh_from_db()
+        self.assertTrue(self.customer.check_password(response.context["temporary"]))
+        self.assertTrue(self.customer.deve_trocar_senha)
+        self.assertNotIn(
+            response.context["temporary"], str(list(Atividade.objects.values()))
+        )
+        self.client.post(url, {"acao": "salvar"})
+        self.customer.refresh_from_db()
+        self.assertFalse(self.customer.is_active)
+
+    def test_banner_settings_validation(self):
+        url = "/admin/banners.php?novo=1"
+        data = dict(
+            titulo="Bem-vindo",
+            texto_botao="Ofertas",
+            ordem=1,
+            cor="azul",
+            status="ativo",
+        )
+        self.client.post(url, {**data, "link": "invalido"})
+        self.assertFalse(Banner.objects.exists())
+        self.client.post(url, {**data, "link": "#ofertas"})
+        self.assertEqual(Banner.objects.get().titulo, "Bem-vindo")
+        form = {
+            "nome_farmacia": "Farmarela",
+            "whatsapp": "5566999999999",
+            "whatsapp_configurado": "on",
+            "cnpj": "01.432.582/0001-48",
+        }
+        self.client.post("/admin/configuracoes.php", form)
+        self.assertEqual(
+            Configuracao.objects.get(chave="whatsapp_configurado").valor, "1"
+        )
+        self.assertContains(self.client.get("/"), "https://wa.me/5566999999999")
+        self.client.post("/admin/configuracoes.php", {**form, "cnpj": "123"})
+        self.assertEqual(Configuracao.objects.get(chave="cnpj").valor, form["cnpj"])
+
+    def test_retention_dry_run_and_owner_protection(self):
+        old = timezone.now() - timedelta(days=800)
+        Pessoa.objects.filter(pk__in=[self.customer.pk, self.owner.pk]).update(
+            last_login=old
+        )
+        call_command("retencao", verbosity=0)
+        self.assertTrue(Pessoa.objects.filter(pk=self.customer.pk).exists())
+        call_command("retencao", aplicar=True, verbosity=0)
+        self.assertFalse(Pessoa.objects.filter(pk=self.customer.pk).exists())
+        self.assertTrue(Pessoa.objects.filter(pk=self.owner.pk).exists())
+
+
+from django.test import override_settings as _override
+
+
+class HostAndHealth(TestCase):
+    @_override(SECURE_SSL_REDIRECT=True)
+    def test_health_ignora_host_interno_e_https(self):
+        r = self.client.get("/health/", HTTP_HOST="localhost:10000")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json(), {"status": "ok"})
+
+    @_override(SECURE_SSL_REDIRECT=True)
+    def test_host_invalido_responde_400_sem_erro_500(self):
+        r = self.client.get("/", HTTP_HOST="invasor.example")
+        self.assertEqual(r.status_code, 400)

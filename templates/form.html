@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="secao conta-pagina"><div class="container" style="max-width:640px"><div class="secao-titulo"><h1>{{ title }}</h1></div>
+<form method="post" class="conta-cartao">{% csrf_token %}{{ form.as_p }}
+{% if profile %}<p><label>Senha atual <input required type="password" name="senha" autocomplete="current-password"></label></p>{% endif %}
+{% if signup %}<p><a href="/termos.php">Termos de Uso</a> · <a href="/privacidade.php">Política de Privacidade</a></p>{% endif %}
+<button class="btn btn-azul">{% if signin %}Entrar{% elif signup %}Criar conta{% else %}Confirmar{% endif %}</button></form>
+{% if signin %}<p><a href="/recuperar/">Esqueci minha senha</a>{% if not staff %} · <a href="/cadastro.php">Criar conta</a>{% endif %}</p>{% endif %}
+{% if profile %}<p><a href="/senha/">Alterar senha</a></p><form method="post" action="/sair.php">{% csrf_token %}<button class="btn btn-outline">Sair</button></form><h2>Meus favoritos</h2><div class="grade-produtos">{% for p in favorites %}{% include "card.html" %}{% empty %}<p>Nenhum favorito salvo.</p>{% endfor %}</div>
+<details><summary>Excluir minha conta</summary><form method="post" action="/excluir/">{% csrf_token %}<label>Confirme sua senha <input required type="password" name="senha"></label><button class="btn btn-vermelho">Excluir definitivamente</button></form></details>{% endif %}</div></section>{% endblock %}

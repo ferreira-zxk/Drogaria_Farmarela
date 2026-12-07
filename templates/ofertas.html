@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+
+<div class="faixa-ofertas">
+  <div class="container">
+    <span>🔥 <strong>Ofertas do dia</strong> terminam em:</span>
+    <div class="contador" aria-live="polite"><span id="ct-h">00</span>:<span id="ct-m">00</span>:<span id="ct-s">00</span></div>
+  </div>
+</div>
+
+<section class="secao" id="ofertas">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="eyebrow">Todas as ofertas vigentes</span>
+      <h2>🔥 Ofertas do Dia</h2>
+      <svg class="linha-etiqueta" viewBox="0 0 78 20"><path d="M2 10 L18 2 L38 2 L38 18 L18 18 Z"/><circle cx="10" cy="10" r="2.6"/><path d="M42 10h34M62 3l14 7-14 7"/></svg>
+      <p>{{ ofertas|length }} produto{{ ofertas|pluralize:"s" }} com preço promocional válido hoje.</p>
+    </div>
+    <div class="grade-produtos">{% for p in ofertas %}{% include "card.html" %}{% empty %}<p>Nenhuma oferta ativa no momento. Volte em breve!</p>{% endfor %}</div>
+  </div>
+</section>
+
+
+{% include "pagination.html" %}{% endblock %}

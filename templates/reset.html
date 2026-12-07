@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="acesso" aria-labelledby="titulo-acesso">
+  <div class="acesso-painel">
+    <aside class="acesso-marca">
+      <img src="{{ logoAtual }}" alt="Drogarias Farmarela" width="60" height="60">
+      <strong>{% if signup %}Crie sua conta Farmarela{% elif signin %}Sua conta Farmarela{% elif validlink %}Proteja sua conta{% else %}Recupere seu acesso{% endif %}</strong>
+      {% if not signin and not signup %}
+        <ol aria-label="Etapas da recuperação">
+          <li {% if form.email %}aria-current="step"{% endif %}>Solicitar link</li>
+          <li {% if not form and validlink != False %}aria-current="step"{% endif %}>Conferir e-mail</li>
+          <li {% if validlink %}aria-current="step"{% endif %}>Definir senha</li>
+        </ol>
+      {% endif %}
+    </aside>
+    <div class="acesso-form">
+      <h1 id="titulo-acesso">{% if signup %}Criar conta{% elif signin %}Entrar{% elif validlink %}Defina uma nova senha{% elif form %}Esqueci minha senha{% elif validlink == False %}Link indisponível{% else %}Confira seu e-mail{% endif %}</h1>
+      {% if form %}
+        {% if form.email and not signup %}<p>Informe o e-mail cadastrado para receber o link de recuperação.</p>{% endif %}
+        <form method="post">
+          {% csrf_token %}
+          {% if signup %}
+            {{ form.non_field_errors }}
+            <div class="cadastro-campos">
+              {% for field in form %}
+                <div class="campo-{{ field.name }}">
+                  {% if field.field.widget.input_type == 'checkbox' %}
+                    <label>{{ field }} {{ field.label }}</label>
+                  {% else %}
+                    {{ field.label_tag }} {{ field }}
+                  {% endif %}
+                  {{ field.errors }}
+                  {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                </div>
+              {% endfor %}
+            </div>
+            <p class="cadastro-politicas"><a href="/termos.php">Termos de Uso</a><a href="/privacidade.php">Política de Privacidade</a></p>
+          {% else %}{{ form.as_p }}{% endif %}
+          {% if signin %}<a href="/recuperar/">Esqueci minha senha</a>{% endif %}
+          <button class="btn btn-azul" type="submit">{% if signup %}Criar conta{% elif signin %}Entrar{% elif validlink %}Salvar nova senha{% else %}Enviar link de recuperação{% endif %}</button>
+        </form>
+      {% elif validlink == False %}
+        <p>Este link expirou ou já foi usado. Solicite outro para continuar.</p>
+        <a class="btn btn-azul" href="/recuperar/">Solicitar novo link</a>
+      {% else %}
+        <p>Se o endereço estiver cadastrado, você receberá um link para definir sua nova senha. Confira também a pasta de spam.</p>
+      {% endif %}
+      {% if signin %}<a href="/cadastro.php">Criar conta</a>{% else %}<a href="/entrar.php">Voltar para entrar</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

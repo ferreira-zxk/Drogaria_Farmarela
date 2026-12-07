@@ -1,0 +1,4 @@
+Você solicitou a recuperação de acesso à Drogarias Farmarela.
+Abra o link para definir sua nova senha:
+{{ public_base_url }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+Se não fez esse pedido, ignore esta mensagem.

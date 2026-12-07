@@ -1,0 +1,234 @@
+{% extends "base.html" %}{% block content %}
+
+<section class="secao politica" style="padding-top:40px;">
+  <div class="container politica-container">
+
+    <span class="eyebrow politica-eyebrow">LGPD</span>
+    <h1>Política de Privacidade</h1>
+    <p class="politica-data">Última atualização: 23/11/2026</p>
+
+    <p>
+      Esta política explica quais dados pessoais o site da {{ nomeFarmacia }} trata, por que, por quanto tempo
+      e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018).
+      As regras de uso do site estão nos <a href="/termos.php">Termos de Uso</a>.
+    </p>
+
+    <div class="politica-resumo">
+      <h2>Resumo</h2>
+      <ul>
+        <li>Criar conta é opcional: todo o site funciona sem ela e sem você informar dados pessoais.</li>
+        <li>Não usamos cookies de publicidade nem ferramentas de rastreamento ou estatística de visitantes. O mapa do Google, que pode usar cookies próprios, só carrega se você permitir.</li>
+        <li>Só enviamos e-mails de ofertas para quem pedir, e dá para cancelar a qualquer momento.</li>
+        <li>Cada tipo de dado tem um prazo para ser apagado (item 5).</li>
+        <li>Sem conta, a sua "Minha Lista" fica só no seu navegador. Com conta, ela e os seus favoritos ficam salvos para você, e você pode excluir tudo quando quiser.</li>
+        <li>Se o navegador pedir a sua localização, ela é usada só no seu aparelho e nunca é enviada para nós.</li>
+        <li>Não vendemos nem alugamos dados pessoais.</li>
+      </ul>
+    </div>
+
+    <h2>1. Quem é responsável pelos seus dados</h2>
+    <p>O controlador dos dados tratados neste site é:</p>
+    <ul class="politica-dados">
+      <li><strong>{{ nomeFarmacia }}</strong>{{ config.razao_social }} {{ config.cnpj }}</li>
+      {% if cnpj %}<li>CNPJ: {{ cnpj }}</li>{% endif %}
+      {% if enderecoFarmacia %}<li>Endereço: {{ enderecoFarmacia }}</li>{% endif %}
+    </ul>
+    <p>Os canais para falar sobre privacidade e dados pessoais estão no item 9.</p>
+
+    <h2>2. Quais dados tratamos e para quê</h2>
+
+    <h3>a) Registros técnicos de acesso</h3>
+    <p>
+      Como em qualquer site, o servidor registra automaticamente informações de cada acesso: endereço IP, data e hora,
+      página acessada (incluindo os termos digitados na busca de produtos) e o tipo de navegador.
+      Usamos esses registros para manter o site funcionando, investigar falhas e proteger o site contra ataques.
+    </p>
+    <p class="politica-base">Base legal: legítimo interesse (art. 7º, IX, da LGPD) e cumprimento de obrigação legal (art. 7º, II).</p>
+
+    <h3 id="cookies">b) Cookies</h3>
+    <p>
+      O site usa um único cookie próprio, chamado <code>farmarela_sessao</code>. Ele é necessário para o funcionamento seguro do site
+      (protege os formulários contra envios forjados e mantém o login na sua conta, se você tiver uma) e é apagado quando você fecha o navegador.
+      Ele não é usado para publicidade nem para acompanhar você em outros sites, e por isso não depende de consentimento.
+    </p>
+    <p>
+      O mapa das páginas Início e Contato vem do Google Maps, que pode gravar cookies do próprio Google. Por isso ele só é carregado
+      se você permitir, no aviso de cookies ou no botão "Mostrar mapa". A sua escolha fica guardada só no seu navegador
+      (armazenamento local, chave <code>farmarelaConsentimentoCookies</code>), e você pode mudá-la a qualquer momento pelo link
+      <button type="button" class="link-botao" data-abrir-cookies>Preferências de cookies</button>, que também fica no rodapé.
+    </p>
+    <p class="politica-base">Base legal: legítimo interesse (art. 7º, IX) para o cookie necessário; consentimento (art. 7º, I) para o mapa do Google.</p>
+
+    <h3>c) "Minha Lista" e preferências de navegação</h3>
+    <p>
+      Sem conta, os produtos que você adiciona à "Minha Lista" e a preferência de menu aberto ou fechado ficam guardados
+      apenas no seu navegador (armazenamento de sessão). Essas informações não são enviadas ao nosso servidor e são apagadas
+      quando você fecha a aba ou o navegador. Se você tiver conta e estiver logado, a lista também é salva nela (veja o item g).
+    </p>
+
+    <h3>d) Localização (opcional)</h3>
+    <p>
+      Ao enviar a sua lista pelo WhatsApp, o navegador pode pedir permissão para usar a sua localização. Se você permitir,
+      ela é usada somente no seu próprio aparelho, para calcular a distância até a loja e avisar caso você pareça estar
+      longe da nossa área de atendimento. Nem as suas coordenadas nem a distância calculada são enviadas para nós.
+      Se você não permitir, a lista é enviada normalmente.
+    </p>
+
+    <h3>e) Conversas pelo WhatsApp</h3>
+    <p>
+      Os botões de WhatsApp e o envio da "Minha Lista" abrem o aplicativo com uma mensagem pronta. Nada é enviado até você
+      confirmar o envio no próprio WhatsApp. Quando você nos manda uma mensagem, recebemos o seu número, o seu nome de perfil
+      e o conteúdo da conversa, que usamos para responder, informar disponibilidade e preços e atender o seu pedido.
+    </p>
+    <p>
+      Uma lista de compras ou uma conversa pode revelar informações sobre a sua saúde (por exemplo, o nome de um medicamento
+      ou uma receita). Esses são dados pessoais sensíveis: usamos essas informações só para atender você e cumprir as
+      obrigações legais e sanitárias de uma farmácia.
+    </p>
+    <p class="politica-base">
+      Base legal: procedimentos preliminares e execução do atendimento solicitado por você (art. 7º, V), cumprimento de
+      obrigação legal ou regulatória (arts. 7º, II, e 11, II, "a") e tutela da saúde (art. 11, II, "f").
+    </p>
+
+    <h3>f) Área administrativa</h3>
+    <p>
+      Para proteger o painel administrativo contra tentativas de invasão, o endereço IP de quem erra a senha de acesso fica
+      registrado temporariamente. O registro é apagado quando o acesso é feito com sucesso. Isso não afeta quem só navega
+      pelo site.
+    </p>
+    <p class="politica-base">Base legal: legítimo interesse (art. 7º, IX).</p>
+
+    <h3>g) Conta de cliente (opcional)</h3>
+    <p>Se você decidir criar uma conta, guardamos:</p>
+    <ul>
+      <li>nome e e-mail, e a sua senha, que fica guardada apenas como hash de senha (nem a farmácia consegue vê-la);</li>
+      <li>telefone e endereço para entrega, se você os informar (são opcionais);</li>
+      <li>os produtos da sua "Minha Lista" e os seus favoritos;</li>
+      <li>a data em que você criou a conta e aceitou estas condições.</li>
+    </ul>
+    <p>
+      Usamos esses dados para manter a sua lista e os seus favoritos salvos em qualquer aparelho, para preencher a mensagem
+      que você envia pelo WhatsApp e para confirmar que a conta é sua quando você pede uma nova senha. No painel, a equipe da
+      farmácia vê o seu nome, e-mail, telefone e quantos itens há na sua lista e nos seus favoritos.
+    </p>
+    <p>
+      Como a lista e os favoritos podem indicar informações sobre a sua saúde, eles só são guardados com o seu consentimento,
+      dado ao criar a conta. Você pode retirá-lo a qualquer momento, esvaziando a lista e os favoritos ou excluindo a conta
+      em "Minha conta".
+    </p>
+    <p class="politica-base">
+      Base legal: execução do serviço da conta, solicitado por você (art. 7º, V), e consentimento específico para os dados que
+      podem indicar informações de saúde (art. 11, I).
+    </p>
+
+    <h3>h) E-mails de ofertas (opcional)</h3>
+    <p>
+      Se você marcar a opção "Quero receber ofertas por e-mail" ao criar a conta ou em "Minha conta", podemos enviar ofertas
+      da farmácia para o seu e-mail. Guardamos a sua escolha e a data em que ela foi feita. Para cancelar, use o link
+      "cancelar e-mails de ofertas" presente em todo e-mail, desmarque a opção em "Minha conta" ou peça pelo WhatsApp. O
+      cancelamento vale na hora e não afeta a sua conta.
+    </p>
+    <p class="politica-base">Base legal: consentimento (art. 7º, I), que pode ser retirado a qualquer momento.</p>
+
+    <h2>3. Serviços de terceiros</h2>
+    <p>Algumas partes do site dependem de serviços de outras empresas, que recebem dados técnicos como o seu endereço IP:</p>
+    <ul>
+      <li><strong>Hospedagem (Render):</strong> o site e o banco de dados ficam em servidores da Render, que podem estar localizados fora do Brasil.</li>
+      <li><strong>Google Maps:</strong> o mapa das páginas Início e Contato é carregado do Google, só depois que você permite. O botão "Como chegar" abre o Google Maps.</li>
+      <li><strong>WhatsApp, Instagram e Facebook:</strong> ao clicar nesses botões, você é levado para o serviço correspondente.</li>
+      <li><strong>Ferramenta de envio de e-mails:</strong> se a farmácia enviar ofertas por e-mail, o seu nome e e-mail são passados à ferramenta de envio usada, só se você tiver aceitado receber ofertas.</li>
+    </ul>
+    <p>
+      Cada um desses serviços tem a sua própria política de privacidade, que vale para os dados tratados por eles.
+      As fontes de texto e os ícones do site ficam no próprio site e não são carregados de serviços de terceiros.
+    </p>
+    <p>
+      Quando os dados são armazenados ou processados fora do Brasil, essa transferência ocorre nas hipóteses permitidas pela
+      LGPD (art. 33), com prestadores que adotam medidas de segurança.
+    </p>
+
+    <h2>4. Compartilhamento</h2>
+    <p>
+      Não vendemos, alugamos nem cedemos dados pessoais. Os dados só são compartilhados com os prestadores de serviço do item 3,
+      na medida necessária para o site funcionar, ou com autoridades públicas quando houver obrigação legal ou ordem judicial.
+    </p>
+
+    <h2>5. Por quanto tempo guardamos</h2>
+    <p>Cada tipo de dado tem um prazo. Os prazos marcados com * são aplicados automaticamente pelo site, uma vez por dia.</p>
+    <ul>
+      <li><strong>Conta de cliente sem nenhum acesso:</strong> excluída após 24 meses sem login, junto com a lista salva e os favoritos.*</li>
+      <li><strong>Lista salva na conta sem alterações:</strong> apagada após 12 meses sem nenhuma mudança.*</li>
+      <li><strong>Conta excluída por você:</strong> todos os dados dela (inclusive lista, favoritos e escolha de e-mails) são apagados na hora.</li>
+      <li><strong>Escolha sobre e-mails de ofertas:</strong> enquanto a conta existir, para comprovar o seu consentimento ou o cancelamento.</li>
+      <li><strong>Registros de tentativas de login</strong> (endereço IP ou e-mail usado): apagados 24 horas depois da última tentativa, se não houver bloqueio ativo.*</li>
+      <li><strong>Registros técnicos de acesso do servidor:</strong> ficam com o provedor de hospedagem, que os apaga automaticamente depois de 7 dias no plano atual. O site não guarda cópia própria.</li>
+      <li><strong>Cookie de sessão, "Minha Lista" sem conta e preferências:</strong> até você fechar o navegador.</li>
+      <li><strong>Escolha sobre cookies:</strong> fica no seu navegador até você mudá-la ou limpar os dados do navegador.</li>
+      <li><strong>Conversas pelo WhatsApp:</strong> ficam no aplicativo WhatsApp da farmácia, fora do site, pelo tempo necessário para concluir o atendimento e cumprir obrigações legais e sanitárias.</li>
+    </ul>
+
+    <h2>6. Segurança</h2>
+    <p>
+      Adotamos medidas técnicas para proteger os dados, como conexão criptografada (HTTPS), senhas guardadas apenas de forma
+      criptografada, acesso restrito ao painel e proteção contra tentativas repetidas de invasão.
+      Nenhum sistema é totalmente imune a falhas; se ocorrer um incidente de segurança que possa trazer risco a você,
+      comunicaremos os afetados e a Autoridade Nacional de Proteção de Dados (ANPD), conforme a lei.
+    </p>
+
+    <h2>7. Crianças e adolescentes</h2>
+    <p>
+      O site não é direcionado a crianças e não coleta intencionalmente dados de crianças ou adolescentes.
+    </p>
+
+    <h2>8. Seus direitos</h2>
+    <p>Pela LGPD (art. 18), você pode pedir, a qualquer momento:</p>
+    <ul>
+      <li>confirmação de que tratamos dados seus e acesso a eles;</li>
+      <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+      <li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei;</li>
+      <li>portabilidade dos dados a outro fornecedor;</li>
+      <li>eliminação dos dados tratados com base no seu consentimento, quando aplicável;</li>
+      <li>informação sobre com quem compartilhamos os seus dados;</li>
+      <li>revisão de decisões tomadas unicamente com base em tratamento automatizado;</li>
+      <li>oposição a um tratamento que descumpra a lei.</li>
+    </ul>
+    <p>
+      Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD), em
+      <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.
+    </p>
+
+    <h2>9. Como falar com a gente sobre privacidade</h2>
+    <p>
+      Se você tem conta, pode ver e corrigir os seus dados e excluir a conta sozinho, em
+      <a href="/minha-conta.php">Minha conta</a>. Para os demais pedidos ou dúvidas sobre esta política, entre em contato:
+    </p>
+    <ul class="politica-dados">
+      {% if emailPrivacidade %}
+        <li>E-mail: <a href="mailto:{{ emailPrivacidade }}">{{ emailPrivacidade }}</a></li>
+      {% endif %}
+      {% if linkWhatsappPrivacidade %}
+        <li>WhatsApp: <a href="{{ linkWhatsappPrivacidade }}" target="_blank" rel="noopener">{{ config.whatsapp }}</a></li>
+      {% endif %}
+      {% if telefoneFarmacia %}
+        <li>Telefone: {{ telefoneFarmacia }}</li>
+      {% endif %}
+      {% if enderecoFarmacia %}
+        <li>Pessoalmente, na loja: {{ enderecoFarmacia }}</li>
+      {% endif %}
+    </ul>
+    <p>
+      Podemos pedir informações para confirmar a sua identidade antes de atender o pedido, para evitar que outra pessoa
+      tenha acesso aos seus dados.
+    </p>
+
+    <h2>10. Alterações desta política</h2>
+    <p>
+      Esta política pode ser atualizada quando o site mudar ou quando a lei exigir. A data da última atualização fica
+      sempre no topo desta página.
+    </p>
+
+  </div>
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% block content %}<section class="secao" style="padding-top:36px;">
+  <div class="container">
+    <p style="margin-bottom:20px;"><a href="/produtos.php?categoria={{ produto.categoriaId }}" style="color:var(--link,var(--azul-700));font-weight:700;font-size:0.86rem;">&larr; {% include "icone_categoria.html" with id=produto.categoriaId emoji=produto.categoriaEmoji only %} {{ produto.categoriaNome }}</a></p>
+
+    <div style="display:grid;grid-template-columns:1fr;gap:32px;max-width:820px;margin:0 auto;">
+      <div style="background:var(--neutro-bg);border-radius:var(--raio);padding:30px;text-align:center;position:relative;">
+        {% if emOferta %}
+          <span class="selo-oferta" style="position:static;display:inline-block;margin-bottom:10px;">Oferta -{{ desconto }}%</span>
+        {% endif %}
+        <img src="{{ produto.imagem }}" alt="{{ produto.nome }}" style="max-width:260px;margin:0 auto;" />
+      </div>
+
+      <div>
+        <span class="categoria-tag" style="font-size:0.8rem;">{% include "icone_categoria.html" with id=produto.categoriaId emoji=produto.categoriaEmoji only %} {{ produto.categoriaNome }}</span>
+        <h1 style="font-size:1.6rem;margin-top:6px;">{{ produto.nome }}</h1>
+        {% if produto.descricao %}
+          <p style="color:var(--tinta-suave);margin-top:12px;line-height:1.6;">{{ produto.descricao }}</p>
+        {% endif %}
+
+        <div class="precos" style="margin-top:18px;">
+          {% if emOferta %}
+            <span class="preco-antigo" style="font-size:1.1rem;">R$ {{ produto.precoNormal|floatformat:2 }}</span>
+            <span class="preco-promo" style="font-size:2rem;">R$ {{ produto.oferta.precoPromocional|floatformat:2 }}</span>
+          {% else %}
+            <span class="preco-normal" style="font-size:1.8rem;">R$ {{ produto.precoNormal|floatformat:2 }}</span>
+          {% endif %}
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:22px;">
+          <button type="button" class="btn btn-vermelho" data-add-lista="{{ produto.id }}">+ Adicionar à Minha Lista</button>
+          <button type="button" class="botao-favorito" data-favorito="{{ produto.id }}" aria-label="Favoritar" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    {% if relacionados %}
+      <div class="secao-titulo" style="margin-top:60px;">
+        <span class="eyebrow">Você também pode gostar</span>
+        <h2>Produtos relacionados</h2>
+      </div>
+      <div class="grade-produtos">{% for p in relacionados %}{% include "card.html" %}{% empty %}<p>Nenhum produto encontrado.</p>{% endfor %}</div>
+    {% endif %}
+  </div>
+</section>
+
+
+{% endblock %}

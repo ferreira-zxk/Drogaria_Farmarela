@@ -1,0 +1,123 @@
+{% extends "base.html" %}{% block content %}
+
+<section class="secao politica" style="padding-top:40px;">
+  <div class="container politica-container">
+
+    <span class="eyebrow politica-eyebrow">Regras do site</span>
+    <h1>Termos de Uso</h1>
+    <p class="politica-data">Última atualização: 23/11/2026</p>
+
+    <p>
+      Estes termos explicam as regras para usar o site da {{ nomeFarmacia }}{% if razaoSocial or cnpj %} ({{ config.razao_social }} {{ config.cnpj }}){% endif %}.
+      Ao usar o site, você concorda com eles. O tratamento dos seus dados pessoais está explicado na
+      <a href="/privacidade.php">Política de Privacidade</a>.
+    </p>
+
+    <div class="politica-resumo">
+      <h2>Resumo</h2>
+      <ul>
+        <li>O site é um catálogo: nenhuma compra ou pagamento é feito por ele. Pedidos são combinados pelo WhatsApp ou na loja.</li>
+        <li>Preços e ofertas valem para a loja de Confresa (MT), no período indicado ou enquanto durarem os estoques.</li>
+        <li>As informações sobre medicamentos não substituem a orientação de um médico ou farmacêutico.</li>
+        <li>A conta de cliente é opcional, e você pode excluí-la quando quiser.</li>
+      </ul>
+    </div>
+
+    <h2>1. O que é este site</h2>
+    <p>
+      O site apresenta os produtos, as ofertas e os serviços da farmácia e permite montar uma lista ("Minha Lista") para
+      consultar disponibilidade e valores pelo WhatsApp. O site não realiza vendas, reservas nem pagamentos: qualquer compra
+      é combinada diretamente com a farmácia, pelo WhatsApp ou na loja, e só é concluída depois dessa confirmação.
+    </p>
+
+    <h2>2. Preços, ofertas e disponibilidade</h2>
+    <ul>
+      <li>Os preços mostrados valem para a loja física e podem mudar sem aviso prévio. O valor que vale é o confirmado pela farmácia no atendimento.</li>
+      <li>As ofertas valem dentro das datas indicadas ou enquanto durarem os estoques.</li>
+      <li>A disponibilidade de cada produto é confirmada no atendimento: estar no site não garante que o produto esteja em estoque.</li>
+      <li>As imagens dos produtos são ilustrativas.</li>
+      <li>Se houver um erro evidente de digitação em um preço, informaremos o valor correto antes de qualquer venda.</li>
+    </ul>
+
+    <h2>3. Medicamentos e saúde</h2>
+    <ul>
+      <li>As informações do site são gerais e não substituem a consulta com um médico nem a orientação do farmacêutico. Não se automedique.</li>
+      <li>Medicamentos que exigem receita só são vendidos na loja, com a apresentação da receita, conforme as normas sanitárias da Anvisa.</li>
+      <li>A farmácia pode recusar ou limitar a venda de qualquer produto quando a legislação sanitária exigir ou quando houver risco à saúde.</li>
+      <li>Se persistirem os sintomas, o médico deverá ser consultado.</li>
+    </ul>
+
+    <h2>4. Conta de cliente (opcional)</h2>
+    <ul>
+      <li>Todo o site pode ser usado sem conta. A conta só serve para salvar a sua lista e os seus favoritos e preencher os seus dados na mensagem do WhatsApp.</li>
+      <li>A conta é pessoal e destinada a maiores de 18 anos. Informe dados verdadeiros e mantenha-os atualizados.</li>
+      <li>Guarde a sua senha em segredo. O que for feito com o seu login é de sua responsabilidade, a menos que você nos avise de um acesso indevido.</li>
+      <li>Você pode excluir a conta a qualquer momento, em "Minha conta". Contas sem nenhum acesso por 24 meses são excluídas automaticamente.</li>
+      <li>Podemos desativar uma conta usada para fraude, para criar contas em massa ou para tentar invadir o site.</li>
+    </ul>
+
+    <h2>5. E-mails de ofertas</h2>
+    <p>
+      Só enviamos e-mails com ofertas para quem marcar essa opção. Você pode cancelar a qualquer momento pelo link presente em
+      todo e-mail, em "Minha conta" ou pelo WhatsApp da farmácia, sem precisar justificar.
+    </p>
+
+    <h2>6. Uso permitido</h2>
+    <p>Ao usar o site, você se compromete a não:</p>
+    <ul>
+      <li>tentar acessar áreas restritas, contas de outras pessoas ou o painel administrativo sem autorização;</li>
+      <li>sobrecarregar o site, explorar falhas de segurança ou atrapalhar o funcionamento dele;</li>
+      <li>copiar o catálogo de forma automatizada (robôs, "scraping") para fins comerciais;</li>
+      <li>usar o site para fins ilegais ou se passar por outra pessoa.</li>
+    </ul>
+
+    <h2>7. Propriedade intelectual</h2>
+    <p>
+      A marca, o logo, os textos e as ilustrações do site pertencem à {{ nomeFarmacia }} e não podem ser usados sem
+      autorização. As marcas dos produtos pertencem aos seus fabricantes. As fontes e os ícones do site são de terceiros e são
+      usados conforme as licenças deles (SIL Open Font License, MIT e domínio público). WhatsApp, Instagram, Facebook e Google
+      Maps são marcas dos seus respectivos donos.
+    </p>
+
+    <h2>8. Serviços e links de terceiros</h2>
+    <p>
+      Os botões de WhatsApp, Instagram e Facebook e o mapa do Google levam a serviços de outras empresas, que têm os seus
+      próprios termos e políticas de privacidade. Não controlamos esses serviços.
+    </p>
+
+    <h2>9. Disponibilidade e responsabilidade</h2>
+    <p>
+      Buscamos manter o site funcionando e as informações corretas, mas ele pode ficar fora do ar para manutenção ou por falhas
+      técnicas. Nada nestes termos limita os direitos que você tem pelo Código de Defesa do Consumidor (Lei nº 8.078/1990).
+    </p>
+
+    <h2>10. Alterações destes termos</h2>
+    <p>
+      Estes termos podem ser atualizados quando o site mudar ou quando a lei exigir. A data da última atualização fica sempre no
+      topo desta página.
+    </p>
+
+    <h2>11. Lei aplicável e foro</h2>
+    <p>
+      Estes termos seguem as leis do Brasil. Qualquer disputa poderá ser levada ao foro do domicílio do consumidor, como prevê o
+      Código de Defesa do Consumidor.
+    </p>
+
+    <h2>12. Contato</h2>
+    <ul class="politica-dados">
+      {% if whatsappOk %}
+        <li>WhatsApp: <a href="{{ linkWhatsappTopo }}" target="_blank" rel="noopener">{{ config.whatsapp }}</a></li>
+      {% endif %}
+      {% if emailContato %}
+        <li>E-mail: <a href="mailto:{{ emailContato }}">{{ emailContato }}</a></li>
+      {% endif %}
+      {% if enderecoFarmacia %}
+        <li>Endereço: {{ enderecoFarmacia }}</li>
+      {% endif %}
+    </ul>
+
+  </div>
+</section>
+
+
+{% endblock %}

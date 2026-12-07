@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{ tituloPagina }}</title>
+<meta name="description" content="{{ descricaoPagina }}" />
+<meta name="theme-color" content="#1e3fc7" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" />
+<link rel="icon" href="/assets/icons/favicon-48.png" sizes="48x48" type="image/png" />
+<link rel="apple-touch-icon" href="/assets/icons/favicon-180.png" />
+<link rel="stylesheet" href="/assets/fonts/fontes.css" />
+<link rel="stylesheet" href="/assets/css/style.css?v=mobile-2" />
+{% if clienteAtual %}
+<meta name="csrf-token" content="{{ csrf_token }}" />
+{% endif %}
+<link rel="stylesheet" href="/assets/css/tema.css?v=mobile-1"><script src="/assets/js/tema.js"></script></head>
+<body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+<!-- ===================== GLASSY SIDEBAR (navegação principal) ===================== -->
+<nav class="sidebar" id="sidebar" aria-label="Navegação principal" data-expandida="false">
+  <div class="sidebar-topo">
+    <button type="button"
+            id="botao-alternar-sidebar"
+            class="botao-alternar-sidebar"
+            aria-expanded="false"
+            aria-controls="sidebar"
+            aria-label="Expandir menu de navegação">
+      <span class="icone-alternar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+    </button>
+    <a href="/index.php" class="sidebar-marca" aria-label="Drogarias Farmarela — página inicial">
+      <img src="{{ logoAtual }}" alt="" width="30" height="30" class="sidebar-marca-logo" />
+      <span class="sidebar-marca-nome">Farmarela</span>
+    </a>
+  </div>
+
+  <div class="menu-grupo">Catálogo</div>
+  <ul class="sidebar-nav">
+    <li class="sidebar-item-wrap"><a class="item-sidebar {% if pagina == 'index' %}ativo{% endif %}" {% if pagina == 'index' %}aria-current="page"{% endif %} href="/index.php" data-tooltip="Início"><span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5A1.5 1.5 0 0 0 7 21h3v-6h4v6h3a1.5 1.5 0 0 0 1.5-1.5V10"/></svg></span><span class="item-sidebar-texto">Início</span></a></li>
+<li class="sidebar-item-wrap"><a class="item-sidebar {% if pagina == 'ofertas' %}ativo{% endif %}" {% if pagina == 'ofertas' %}aria-current="page"{% endif %} href="/ofertas.php" data-tooltip="Ofertas"><span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4.3"/></svg></span><span class="item-sidebar-texto">Ofertas</span></a></li>
+<li class="sidebar-item-wrap"><a class="item-sidebar {% if pagina == 'produtos' %}ativo{% endif %}" {% if pagina == 'produtos' %}aria-current="page"{% endif %} href="/produtos.php" data-tooltip="Produtos"><span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span><span class="item-sidebar-texto">Produtos</span></a></li>
+<li class="sidebar-item-wrap"><a class="item-sidebar {% if pagina == 'categorias' %}ativo{% endif %}" {% if pagina == 'categorias' %}aria-current="page"{% endif %} href="/categorias.php" data-tooltip="Categorias"><span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span><span class="item-sidebar-texto">Categorias</span></a></li>
+</ul><div class="menu-grupo">A drogaria</div><ul class="sidebar-nav"><li class="sidebar-item-wrap"><a class="item-sidebar {% if pagina == 'servicos' %}ativo{% endif %}" {% if pagina == 'servicos' %}aria-current="page"{% endif %} href="/servicos.php" data-tooltip="Serviços"><span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 11.2a8.8 8.8 0 1 1-17.6 0 8.8 8.8 0 0 1 17.6 0Z"/><path d="M8.6 11.6s.8 2 3.4 2 3.4-2 3.4-2"/><path d="M9 9h.01M15 9h.01"/></svg></span><span class="item-sidebar-texto">Serviços</span></a></li>
+<li class="sidebar-item-wrap"><a class="item-sidebar {% if pagina == 'sobre' %}ativo{% endif %}" {% if pagina == 'sobre' %}aria-current="page"{% endif %} href="/sobre.php" data-tooltip="Sobre nós"><span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span><span class="item-sidebar-texto">Sobre nós</span></a></li>
+<li class="sidebar-item-wrap"><a class="item-sidebar {% if pagina == 'contato' %}ativo{% endif %}" {% if pagina == 'contato' %}aria-current="page"{% endif %} href="/contato.php" data-tooltip="Contato"><span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z"/><path d="m3.3 6 8.7 6.5L20.7 6"/></svg></span><span class="item-sidebar-texto">Contato</span></a></li>
+  </ul>
+
+  <ul class="sidebar-nav sidebar-nav-extra">
+    <li class="sidebar-item-wrap">
+      {% if clienteAtual %}
+        <a href="/minha-conta.php" class="item-sidebar "  data-tooltip="Minha conta">
+          <span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
+          <span class="item-sidebar-texto">Minha conta</span>
+        </a>
+      {% else %}
+        <a href="/entrar.php?voltar={{ request.get_full_path|urlencode }}" class="item-sidebar "  data-tooltip="Entrar">
+          <span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
+          <span class="item-sidebar-texto">Entrar</span>
+        </a>
+      {% endif %}
+    </li>
+    <li class="sidebar-item-wrap">
+      <button type="button" class="item-sidebar botao-minha-lista" data-abrir-lista aria-label="Abrir Minha Lista" data-tooltip="Minha Lista">
+        <span class="item-sidebar-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2l1.5 5M18 2l-1.5 5M3.5 7h17l-1.6 10.6a2 2 0 0 1-2 1.7H7.1a2 2 0 0 1-2-1.7L3.5 7z"/></svg>
+          <span class="contador-lista" hidden>0</span>
+        </span>
+        <span class="item-sidebar-texto">Minha Lista</span>
+      </button>
+    </li>
+    <li class="sidebar-item-wrap">
+      <a href="{{ linkComoChegar }}" class="item-sidebar localizacao-btn" target="_blank" rel="noopener" data-tooltip="Como chegar">
+        <span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="item-sidebar-texto">Como chegar</span>
+      </a>
+    </li>
+    {% if linkInstagram %}
+    <li class="sidebar-item-wrap">
+      <a href="{{ linkInstagram }}" class="item-sidebar botao-instagram" target="_blank" rel="noopener" data-tooltip="Instagram">
+        <span class="item-sidebar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg></span>
+        <span class="item-sidebar-texto">Instagram</span>
+      </a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+<!-- ===================== ÁREA DE CONTEÚDO (desloca com a sidebar) ===================== -->
+<div class="area-conteudo">
+  <header class="cabecalho-topo">
+    <div class="container cabecalho-topo-interno">
+      <button type="button" class="botao-abrir-sidebar-mobile" id="botao-abrir-sidebar-mobile" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+      </button>
+
+      <a class="marca-cabecalho-mobile" href="/index.php">Farmarela</a>
+
+      <form class="busca-produtos" role="search" id="form-busca" action="/produtos.php" method="get">
+        <label for="input-busca" class="sr-only">Pesquisar produtos</label>
+        <input type="search" id="input-busca" name="busca" placeholder="Buscar produtos..." autocomplete="off" maxlength="80" />
+        <button type="submit" aria-label="Pesquisar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <div class="resultados-busca" id="resultados-busca"></div>
+      </form>
+
+      <div class="acoes-cabecalho">{% include "tema.html" %}
+        <button type="button" class="lista-cabecalho-mobile" data-abrir-lista aria-label="Abrir Minha Lista">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6M9 16h6"/></svg>
+          <span class="contador-lista" hidden>0</span>
+        </button>
+        <a href="{{ linkWhatsappTopo }}" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener" aria-label="{% if whatsappOk %}WhatsApp{% else %}Contato{% endif %}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10.1 9 9.5 7.6 9.3 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+          <span class="texto-btn">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+<main id="conteudo">
+{% for m in messages %}<p role="status" class="container">{{ m }}</p>{% endfor %}{% block content %}{% endblock %}</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape-grade">
+      <div>
+        <div class="rodape-marca">
+          <img src="{{ logoAtual }}" alt="" width="38" height="38" style="border-radius:50%;" />
+          <strong>Drogarias Farmarela</strong>
+        </div>
+        <p style="font-size:0.86rem;">{{ config.endereco }}</p>
+        <p style="font-size:0.86rem;">{{ config.horario }}</p>
+        {% if linkInstagram or linkFacebook %}
+          <div class="rodape-redes">
+            {% if linkInstagram %}
+              <a href="{{ linkInstagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+              </a>
+            {% endif %}
+            {% if linkFacebook %}
+              <a href="{{ linkFacebook }}" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3.5l.5-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/ofertas.php">Ofertas do Dia</a></li>
+          <li><a href="/categorias.php">Categorias</a></li>
+          <li><a href="/servicos.php">Serviços</a></li>
+          <li><a href="/sobre.php">Sobre nós</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li>WhatsApp: {{ config.whatsapp|default:"a configurar" }}</li>
+          <li>Telefone: {{ config.telefone|default:"a configurar" }}</li>
+          <li><a href="/admin/login.php">Área administrativa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rede Economize</h4>
+        <ul>
+          <li>Unidade Confresa – MT</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-baixo">
+      <span>
+        &copy; {% now "Y" %} Drogarias Farmarela. Todos os direitos reservados.
+        {% if config.razao_social or config.cnpj %}
+          <br>{{ config.razao_social }} {{ config.cnpj }}
+        {% endif %}
+      </span>
+      <nav class="rodape-links-legais" aria-label="Informações legais">
+        <a href="/termos.php">Termos de Uso</a>
+        <a href="/privacidade.php">Política de Privacidade</a>
+        <button type="button" class="link-botao" data-abrir-cookies>Preferências de cookies</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+<nav class="atalhos-mobile" aria-label="Atalhos principais">
+  <a href="/index.php" {% if pagina == 'index' %}aria-current="page"{% endif %}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10"/></svg>Início
+  </a>
+  <a href="#input-busca">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Buscar
+  </a>
+  <button type="button" data-abrir-lista aria-controls="gaveta-lista">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-2 13H6zM8 8V6a4 4 0 0 1 8 0v2"/></svg>Minha Lista
+  </button>
+  <a href="{% if clienteAtual %}/minha-conta.php{% else %}/entrar.php{% endif %}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta
+  </a>
+</nav>
+</div><!-- /.area-conteudo (aberto em cabecalho.php) -->
+
+
+<div class="gaveta-lista" id="gaveta-lista">
+  <div class="gaveta-fundo" data-fechar-lista></div>
+  <div class="gaveta-painel">
+    <div class="gaveta-topo">
+      <h3>🛍️ Minha Lista</h3>
+      <button class="fechar-gaveta" data-fechar-lista aria-label="Fechar">&times;</button>
+    </div>
+    <div class="gaveta-itens" id="gaveta-itens"></div>
+    <div class="gaveta-rodape">
+      <p class="aviso-whatsapp-pendente" {% if whatsappConfigurado %}hidden{% endif %}>⚠️ Número de WhatsApp ainda não configurado pela farmácia.</p>
+      <button type="button" class="btn btn-whatsapp btn-full" id="botao-enviar-lista" disabled>💬 Enviar pelo WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+{{ catalogo|json_script:"catalogo" }}{{ js_config|json_script:"config" }}{{ cliente|json_script:"cliente" }}<script src="/assets/js/dados.js"></script>
+<section class="banner-cookies" id="banner-cookies" aria-labelledby="banner-cookies-titulo" hidden>
+  <div class="banner-cookies-texto">
+    <strong id="banner-cookies-titulo">🍪 Cookies e conteúdo de terceiros</strong>
+    <p>
+      Usamos só um cookie necessário, para o site funcionar com segurança (login e proteção dos formulários).
+      O mapa da loja vem do Google Maps, que pode usar cookies próprios: ele só é carregado se você permitir.
+      <a href="/privacidade.php#cookies">Saiba mais</a>
+    </p>
+    <p class="banner-cookies-estado" id="banner-cookies-estado" hidden></p>
+  </div>
+  <div class="banner-cookies-acoes">
+    <button type="button" class="btn btn-azul btn-sm" data-cookies="recusar">Só o necessário</button>
+    <button type="button" class="btn btn-azul btn-sm" data-cookies="aceitar">Permitir mapa do Google</button>
+  </div>
+</section>
+
+<script src="/assets/js/cookies.js"></script>
+<script src="/assets/js/sidebar.js"></script>
+<script src="/assets/js/conta.js"></script>
+<script src="/assets/js/minha-lista.js"></script>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

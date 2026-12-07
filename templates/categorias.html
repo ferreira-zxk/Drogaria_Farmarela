@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+
+<section class="secao" style="padding-top:40px;">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="eyebrow">Encontre rápido</span>
+      <h2>Todas as Categorias</h2>
+      <svg class="linha-etiqueta" viewBox="0 0 78 20"><path d="M2 10 L18 2 L38 2 L38 18 L18 18 Z"/><circle cx="10" cy="10" r="2.6"/><path d="M42 10h34M62 3l14 7-14 7"/></svg>
+    </div>
+    <div class="grade-categorias">
+      {% for c in categorias %}
+        <a class="cartao-categoria" href="/produtos.php?categoria={{ c.id }}">
+          <span class="icone-categoria">{% include "icone_categoria.html" with id=c.id emoji=c.emoji only %}</span>
+          <span>{{ c.nome }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

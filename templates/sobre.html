@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block content %}
+
+<section class="secao" style="padding-top:40px;">
+  <div class="container">
+    <div class="sobre-grade">
+      <div class="sobre-imagem">
+        <img src="/assets/icons/logo-farmarela.png" alt="Logo oficial da Drogarias Farmarela" width="220" height="220" style="border-radius:50%;box-shadow:var(--sombra);" />
+      </div>
+      <div class="sobre-texto">
+        <span class="eyebrow" style="color:var(--vermelho);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.76rem;">Quem somos</span>
+        <h1 style="font-family:var(--fonte-display);color:var(--titulo,var(--azul-900));font-size:1.8rem;margin-top:6px;">Sobre a Drogarias Farmarela</h1>
+        <p>A Drogarias Farmarela está localizada em Confresa – MT, oferecendo atendimento farmacêutico, medicamentos, perfumaria e produtos de higiene pessoal com qualidade, confiança e praticidade para toda a família.</p>
+        <p>Nosso catálogo é voltado principalmente para higiene pessoal, beleza e perfumaria, cuidados com os cabelos, produtos para bebês e higiene bucal — além de vitaminas, suplementos e medicamentos de uso comum.</p>
+        <ul class="sobre-lista">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Atendimento próximo e atencioso</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Produtos de qualidade</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Praticidade no dia a dia</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Cuidado com a saúde da sua família</li>
+        </ul>
+        <span class="selo-rede">🤝 Parte da Rede Economize</span>
+      </div>
+    </div>
+
+    <div class="bloco-info" style="max-width:820px;margin:56px auto 0;background:var(--azul-100);border:none;border-radius:var(--raio);padding:26px;">
+      <h3 style="margin-bottom:8px;">Como falar com a gente</h3>
+      <p style="color:var(--tinta-suave);font-size:0.9rem;">
+        Para consultar disponibilidade e valores de produtos, monte sua lista pelo site e envie pelo WhatsApp,
+        ou visite a loja no endereço e horário informados na página de <a href="/contato.php" style="color:var(--link,var(--azul-700));font-weight:700;">Contato</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

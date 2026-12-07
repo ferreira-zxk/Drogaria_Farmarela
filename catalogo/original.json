@@ -1,0 +1,443 @@
+{
+  "configuracoes": [
+    {
+      "chave": "nome_farmacia",
+      "valor": "Drogarias Farmarela"
+    },
+    {
+      "chave": "endereco",
+      "valor": "Avenida Centro Oeste, nº 173, Centro, Confresa – MT, CEP 78652-000"
+    },
+    {
+      "chave": "horario",
+      "valor": "Todos os dias, das 07h às 22h"
+    },
+    {
+      "chave": "whatsapp",
+      "valor": "5566984600349"
+    },
+    {
+      "chave": "whatsapp_configurado",
+      "valor": "1"
+    },
+    {
+      "chave": "telefone",
+      "valor": "(66) 8427-7552"
+    },
+    {
+      "chave": "instagram",
+      "valor": "https://www.instagram.com/drogariafarmarelacfs?igsi=MTQ4YWcxZWQybnVqeg=="
+    },
+    {
+      "chave": "facebook",
+      "valor": ""
+    },
+    {
+      "chave": "mapa_embed",
+      "valor": "https://www.google.com/maps?q=Avenida+Centro+Oeste+173+Confresa+MT&output=embed"
+    },
+    {
+      "chave": "logo_customizada",
+      "valor": ""
+    },
+    {
+      "chave": "loja_latitude",
+      "valor": "-10.6515535"
+    },
+    {
+      "chave": "loja_longitude",
+      "valor": "-51.5699197"
+    },
+    {
+      "chave": "cnpj",
+      "valor": "01.432.582/0001-48"
+    },
+    {
+      "chave": "razao_social",
+      "valor": "Drogaria Cristo Rei Ltda"
+    },
+    {
+      "chave": "email_privacidade",
+      "valor": ""
+    },
+    {
+      "chave": "limpeza_ultima_execucao",
+      "valor": ""
+    },
+    {
+      "chave": "limpeza_ultimo_resultado",
+      "valor": ""
+    }
+  ],
+  "categorias": [
+    {
+      "id": "higiene",
+      "nome": "Higiene Pessoal",
+      "emoji": "🧴",
+      "ordem": 1
+    },
+    {
+      "id": "beleza",
+      "nome": "Beleza & Perfumaria",
+      "emoji": "💄",
+      "ordem": 2
+    },
+    {
+      "id": "cabelos",
+      "nome": "Cabelos",
+      "emoji": "💇",
+      "ordem": 3
+    },
+    {
+      "id": "bebes",
+      "nome": "Bebês",
+      "emoji": "👶",
+      "ordem": 4
+    },
+    {
+      "id": "bucal",
+      "nome": "Higiene Bucal",
+      "emoji": "🦷",
+      "ordem": 5
+    },
+    {
+      "id": "cuidados",
+      "nome": "Cuidados Pessoais",
+      "emoji": "🌸",
+      "ordem": 6
+    },
+    {
+      "id": "vitaminas",
+      "nome": "Vitaminas & Suplementos",
+      "emoji": "💪",
+      "ordem": 7
+    },
+    {
+      "id": "medicamentos",
+      "nome": "Medicamentos",
+      "emoji": "💊",
+      "ordem": 8
+    },
+    {
+      "id": "academia",
+      "nome": "Academia",
+      "emoji": "🏋️",
+      "ordem": 9
+    }
+  ],
+  "produtos": [
+    {
+      "nome": "Shampoo Seda Ceramidas",
+      "categoria_id": "higiene",
+      "descricao": "Limpeza suave para uso diário.",
+      "imagem": "assets/img/produtos/shampoo-seda.webp",
+      "preco_normal": 29.9,
+      "destaque": 1
+    },
+    {
+      "nome": "Sabonete em Barra Dove Original",
+      "categoria_id": "higiene",
+      "descricao": "Hidratação profunda para a pele.",
+      "imagem": "assets/img/produtos/sabonete-dove.webp",
+      "preco_normal": 6.5,
+      "destaque": 0
+    },
+    {
+      "nome": "Desodorante Roll-on Rexona",
+      "categoria_id": "higiene",
+      "descricao": "Proteção de longa duração.",
+      "imagem": "assets/img/produtos/desodorante-z-rexona.webp",
+      "preco_normal": 15.9,
+      "destaque": 1
+    },
+    {
+      "nome": "Álcool em Gel Asseptgel 70%",
+      "categoria_id": "higiene",
+      "descricao": "Higienização eficaz das mãos.",
+      "imagem": "assets/img/produtos/alcool-gel-asseptgel.webp",
+      "preco_normal": 18.5,
+      "destaque": 0
+    },
+    {
+      "nome": "Perfume Floratta Rose de O Boticário",
+      "categoria_id": "beleza",
+      "descricao": "Fragrância suave e marcante.",
+      "imagem": "assets/img/produtos/perfume-floral-floratta.webp",
+      "preco_normal": 89.9,
+      "destaque": 1
+    },
+    {
+      "nome": "Batom Matte Vermelho Vult",
+      "categoria_id": "beleza",
+      "descricao": "Cor intensa e longa duração.",
+      "imagem": "assets/img/produtos/batom-vult.webp",
+      "preco_normal": 24.9,
+      "destaque": 0
+    },
+    {
+      "nome": "Creme Facial Hidratante NIVEA",
+      "categoria_id": "beleza",
+      "descricao": "Hidratação e maciez para o rosto.",
+      "imagem": "assets/img/produtos/creme-hidratante-nivea.webp",
+      "preco_normal": 34.9,
+      "destaque": 1
+    },
+    {
+      "nome": "Protetor Solar Sundown FPS 60",
+      "categoria_id": "beleza",
+      "descricao": "Alta proteção UVA/UVB.",
+      "imagem": "assets/img/produtos/protetor-solar-sundown.webp",
+      "preco_normal": 69.9,
+      "destaque": 0
+    },
+    {
+      "nome": "Condicionador Pantene Pro-V Nutrição",
+      "categoria_id": "cabelos",
+      "descricao": "Nutrição e brilho para os fios.",
+      "imagem": "assets/img/produtos/condicionador-pantene.webp",
+      "preco_normal": 27.9,
+      "destaque": 0
+    },
+    {
+      "nome": "Óleo Capilar Elseve Óleo Extraordinário",
+      "categoria_id": "cabelos",
+      "descricao": "Reparação das pontas duplas.",
+      "imagem": "assets/img/produtos/oleo-capilar-elseve.webp",
+      "preco_normal": 32.9,
+      "destaque": 1
+    },
+    {
+      "nome": "Escova de Cabelo Ricca",
+      "categoria_id": "cabelos",
+      "descricao": "Cerdas macias, desembaraça fácil.",
+      "imagem": "assets/img/produtos/escova-cabelo-ricca.webp",
+      "preco_normal": 19.9,
+      "destaque": 0
+    },
+    {
+      "nome": "Fralda Pampers Recém-Nascido",
+      "categoria_id": "bebes",
+      "descricao": "Toque macio e alta absorção.",
+      "imagem": "assets/img/produtos/fralda-rn-pampers.webp",
+      "preco_normal": 44.9,
+      "destaque": 1
+    },
+    {
+      "nome": "Lenços Umedecidos Huggies",
+      "categoria_id": "bebes",
+      "descricao": "Limpeza suave para a pele do bebê.",
+      "imagem": "assets/img/produtos/lencos-umedecidos-huggies.webp",
+      "preco_normal": 16.9,
+      "destaque": 0
+    },
+    {
+      "nome": "Pomada para Assaduras Hipoglós Baby",
+      "categoria_id": "bebes",
+      "descricao": "Alívio e proteção da pele sensível.",
+      "imagem": "assets/img/produtos/pomada-assadura-hipoglos.webp",
+      "preco_normal": 22.9,
+      "destaque": 0
+    },
+    {
+      "nome": "Escova Dental Macia Colgate Extra Clean",
+      "categoria_id": "bucal",
+      "descricao": "Limpeza eficaz e delicada com a gengiva.",
+      "imagem": "assets/img/produtos/escova-dental-colgate.webp",
+      "preco_normal": 8.9,
+      "destaque": 0
+    },
+    {
+      "nome": "Fio Dental Oral-B Essential Floss",
+      "categoria_id": "bucal",
+      "descricao": "Remove resíduos entre os dentes.",
+      "imagem": "assets/img/produtos/fio-dental-oral-b.webp",
+      "preco_normal": 7.5,
+      "destaque": 0
+    },
+    {
+      "nome": "Enxaguante Bucal Listerine Cool Mint",
+      "categoria_id": "bucal",
+      "descricao": "Hálito fresco por mais tempo.",
+      "imagem": "assets/img/produtos/enxaguante-bucal-listerine.webp",
+      "preco_normal": 19.9,
+      "destaque": 1
+    },
+    {
+      "nome": "Vitamina C Efervescente Redoxon",
+      "categoria_id": "vitaminas",
+      "descricao": "Reforço para a imunidade.",
+      "imagem": "assets/img/produtos/vitamina-c-redoxon.webp",
+      "preco_normal": 24.9,
+      "destaque": 1
+    },
+    {
+      "nome": "Ômega 3 Sundown Naturals",
+      "categoria_id": "vitaminas",
+      "descricao": "Suporte cardiovascular e cognitivo.",
+      "imagem": "assets/img/produtos/omega-3-sundown-naturals.webp",
+      "preco_normal": 79.9,
+      "destaque": 0
+    },
+    {
+      "nome": "Analgésico Tylenol Paracetamol",
+      "categoria_id": "medicamentos",
+      "descricao": "Alívio de dores leves a moderadas.",
+      "imagem": "assets/img/produtos/analgesico-tylenol.webp",
+      "preco_normal": 12.9,
+      "destaque": 0
+    },
+    {
+      "nome": "Medidor de Pressão Digital de Braço Omron",
+      "categoria_id": "medicamentos",
+      "descricao": "Aferição rápida e precisa em casa.",
+      "imagem": "assets/img/produtos/medidor-de-pressao-omron.webp",
+      "preco_normal": 179.9,
+      "destaque": 1
+    },
+    {
+      "nome": "Whey Protein Max Titanium 100% Whey",
+      "descricao": "Pó para bebida proteica, sabor chocolate.",
+      "preco_normal": 119.9,
+      "imagem": "assets/img/produtos/whey-max.webp",
+      "categoria_id": "academia",
+      "destaque": 1
+    },
+    {
+      "nome": "Creatina Monohidratada Integralmédica",
+      "descricao": "Creatina monohidratada em pó.",
+      "preco_normal": 79.9,
+      "imagem": "assets/img/produtos/creatina-integral.webp",
+      "categoria_id": "academia",
+      "destaque": 0
+    },
+    {
+      "nome": "Barra de Proteína BOLD",
+      "descricao": "Barra proteica com cobertura de chocolate.",
+      "preco_normal": 12.9,
+      "imagem": "assets/img/produtos/barra-bold.webp",
+      "categoria_id": "academia",
+      "destaque": 0
+    },
+    {
+      "nome": "Coqueteleira Growth Supplements",
+      "descricao": "Coqueteleira com tampa de rosca e bico para beber.",
+      "preco_normal": 29.9,
+      "imagem": "assets/img/produtos/coqueteleira-growth.webp",
+      "categoria_id": "academia",
+      "destaque": 0
+    },
+    {
+      "nome": "Corda de Pular Acte Sports",
+      "descricao": "Corda de pular com duas manoplas.",
+      "preco_normal": 34.9,
+      "imagem": "assets/img/produtos/corda-acte.webp",
+      "categoria_id": "academia",
+      "destaque": 0
+    },
+    {
+      "nome": "Faixa Elástica Mini Band LiveUp Sports",
+      "descricao": "Faixa elástica circular para exercícios.",
+      "preco_normal": 19.9,
+      "imagem": "assets/img/produtos/mini-band-liveup.webp",
+      "categoria_id": "academia",
+      "destaque": 0
+    }
+  ],
+  "banners": [
+    {
+      "titulo": "Academia",
+      "descricao": "Whey Max Titanium e creatina Integralmédica para a sua rotina de treino.",
+      "texto_botao": "Ver seção Academia",
+      "link": "#academia",
+      "cor": "azul",
+      "ordem": 0,
+      "status": "ativo",
+      "imagem": "assets/img/banners/academia-whey-creatina.webp"
+    },
+    {
+      "titulo": "OFERTAS DO DIA",
+      "descricao": "Economize todos os dias na Drogarias Farmarela.",
+      "texto_botao": "Ver ofertas",
+      "link": "#ofertas",
+      "cor": "azul",
+      "ordem": 1,
+      "status": "ativo"
+    },
+    {
+      "titulo": "SEMANA DE OFERTAS",
+      "descricao": "Produtos selecionados com preços especiais.",
+      "texto_botao": "Ver produtos",
+      "link": "#destaques",
+      "cor": "vermelho",
+      "ordem": 2,
+      "status": "ativo"
+    },
+    {
+      "titulo": "CUIDE DE VOCÊ",
+      "descricao": "Qualidade, cuidado e praticidade para sua família.",
+      "texto_botao": "Conhecer categorias",
+      "link": "#categorias",
+      "cor": "amarelo",
+      "ordem": 3,
+      "status": "ativo"
+    }
+  ],
+  "ofertas": [
+    {
+      "produto_id": 1,
+      "preco_promocional": 19.9,
+      "data_inicio": "-2",
+      "data_fim": "+3",
+      "status": "ativo"
+    },
+    {
+      "produto_id": 3,
+      "preco_promocional": 11.9,
+      "data_inicio": "-1",
+      "data_fim": "+2",
+      "status": "ativo"
+    },
+    {
+      "produto_id": 4,
+      "preco_promocional": 12.9,
+      "data_inicio": "-3",
+      "data_fim": "+1",
+      "status": "ativo"
+    },
+    {
+      "produto_id": 8,
+      "preco_promocional": 49.9,
+      "data_inicio": "-1",
+      "data_fim": "+4",
+      "status": "ativo"
+    },
+    {
+      "produto_id": 12,
+      "preco_promocional": 34.9,
+      "data_inicio": "-2",
+      "data_fim": "+2",
+      "status": "ativo"
+    },
+    {
+      "produto_id": 18,
+      "preco_promocional": 16.9,
+      "data_inicio": "-1",
+      "data_fim": "+3",
+      "status": "ativo"
+    },
+    {
+      "produto_id": 21,
+      "preco_promocional": 149.9,
+      "data_inicio": "-2",
+      "data_fim": "+5",
+      "status": "ativo"
+    },
+    {
+      "produto_id": 9,
+      "preco_promocional": 21.9,
+      "data_inicio": "+5",
+      "data_fim": "+10",
+      "status": "ativo"
+    }
+  ]
+}

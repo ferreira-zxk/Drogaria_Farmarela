@@ -1,0 +1,36 @@
+name: Verificar Farmarela
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: farmarela
+          POSTGRES_USER: farmarela_ci
+          POSTGRES_PASSWORD: ${{ github.run_id }}_${{ github.run_attempt }}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 4s --health-retries 12
+    env:
+      DATABASE_URL: postgresql://farmarela_ci:${{ github.run_id }}_${{ github.run_attempt }}@localhost:5432/farmarela
+      ALLOWED_HOSTS: localhost,127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -c "import os,secrets; open(os.environ['GITHUB_ENV'],'a').write('SECRET_KEY='+secrets.token_urlsafe(64)+'\n')"
+      - run: pip install -r requirements.txt
+      - run: python manage.py migrate --noinput
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py check
+      - run: python manage.py check --deploy --fail-level WARNING
+        env:
+          ENVIRONMENT: production
+      - run: python manage.py test
+      - run: node --test tests/lista.test.cjs
+      - run: docker build -t farmarela-ci .
+

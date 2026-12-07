@@ -1,0 +1,31 @@
+.controle-tema {
+  display: inline-grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px;
+  padding: 0; background: var(--superficie, white); color: var(--tinta);
+  border: 1px solid var(--linha); border-radius: 50%; font-size: 1.4rem; line-height: 1;
+}
+.controle-tema[hidden], .tema-sol, [data-tema=escuro] .tema-lua { display: none; }
+[data-tema=escuro] .tema-sol { display: inline; }
+[data-tema=escuro] {
+  color-scheme: dark; --neutro-bg: #101826; --superficie: #1a2536;
+  --tinta: #eaf0f8; --titulo: #edf3ff; --tinta-suave: #b8c5d8; --linha: #3b4960;
+  --link: #a8c3ff; --alerta: #ffaaa3; --azul-100: #263752;
+}
+[data-tema=escuro] body { background: var(--neutro-bg); }
+[data-tema=escuro] :is(.cabecalho-topo,.cartao-produto,.cartao-categoria,.cartao-servico,.localizacao-info,
+  .gaveta-painel,.conta-cartao,.resultados-busca,.filtro-chip,.botao-favorito,.botao-abrir-sidebar-mobile,
+  .banner-cookies,.conta-termos-aceite,.controle-qtd button,.cartao-login,.cartao-resumo,.bloco-info,
+  .form-painel,.tabela-wrap,.central-catalogo,.acoes-aba,.vencimentos,.botao-hamburguer) { background:var(--superficie); }
+[data-tema=escuro] :is(input,select,textarea):not([type=checkbox]):not([type=radio]) {
+  background: #121c2c; color: var(--tinta); border-color: var(--linha);
+}
+[data-tema=escuro] input::placeholder { color: #a6b5ca; }
+[data-tema=escuro] .lateral { background: #111e32; }
+[data-tema=escuro] :is(.item-menu.ativo,.item-sidebar.ativo,.filtro-chip.ativo,.btn-primario,.btn-perigo) { color:#10225c; }
+[data-tema=escuro] .filtro-chip.ativo { background:#a8c3ff; }
+[data-tema=escuro] .sobre-imagem { background:var(--azul-100); }
+[data-tema=escuro] .vencimentos-lista li + li { border-color:var(--linha); }
+[data-tema=escuro] .vencimento:is(:hover,:focus-visible) { background:#24344a; }
+[data-tema=escuro] .vencimento-prazo { color:#d7e5fa; background:#2a3b52; }
+[data-tema=escuro] .vencimento-prazo.proximo { color:#ffdb91; background:#503d20; }
+[data-tema=escuro] .btn-outline { color:var(--tinta); }
+.cartao-login .controle-tema { align-self:flex-end; }

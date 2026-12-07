@@ -1,0 +1,17 @@
+<div class="hero-slide tema-{{ b.cor }} {% if b.foto %}com-foto{% endif %} {% if forloop.first %}ativo{% endif %}"{% if b.foto %} style="background-image:url('{{ b.foto }}')"{% endif %}>
+    <div class="container{% if b.href == '#academia' and not b.foto %} hero-academia{% endif %}">
+      <div class="hero-conteudo">
+        <span class="eyebrow">Drogarias Farmarela</span>
+        <h1>{{ b.titulo }}</h1>
+        <p>{{ b.descricao }}</p>
+        <a href="{{ b.href }}" class="btn btn-primario" >{{ b.texto_botao }}</a>
+      </div>
+      {% if b.href == '#academia' and not b.foto %}
+        <div class="hero-academia-produtos">
+          <img src="/assets/img/produtos/whey-max.webp" alt="100% Whey Max Titanium" width="800" height="800">
+          <img src="/assets/img/produtos/creatina-integral.webp" alt="Creatina Monohidratada Integralmédica" width="800" height="800">
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  

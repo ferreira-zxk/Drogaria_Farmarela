@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+
+<section class="secao" id="produtos" style="padding-top:40px;">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="eyebrow">Catálogo</span>
+      <h2>
+        {% if termoBusca %}
+          Resultados para "{{ termoBusca }}"
+        {% elif categoriaSelecionada %}
+          {% include "icone_categoria.html" with id=categoriaSelecionada emoji="" only %} {{ nomeCategoria }}
+        {% else %}
+          Todos os Produtos
+        {% endif %}
+      </h2>
+      <svg class="linha-etiqueta" viewBox="0 0 78 20"><path d="M2 10 L18 2 L38 2 L38 18 L18 18 Z"/><circle cx="10" cy="10" r="2.6"/><path d="M42 10h34M62 3l14 7-14 7"/></svg>
+    </div>
+
+    <div class="filtros-categoria">
+      <a href="/produtos.php" class="filtro-chip {% if not categoriaSelecionada and not termoBusca %}ativo{% endif %}">Todos</a>
+      {% for c in categorias %}
+        <a href="/produtos.php?categoria={{ c.id }}" class="filtro-chip {% if categoriaSelecionada == c.id %}ativo{% endif %}">{% include "icone_categoria.html" with id=c.id emoji=c.emoji only %} {{ c.nome }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="grade-produtos">{% for p in produtos %}{% include "card.html" %}{% empty %}<p>Nenhum produto encontrado.</p>{% endfor %}</div>
+  </div>
+</section>
+
+
+{% include "pagination.html" %}{% endblock %}

@@ -1,0 +1,15 @@
+
+  <div class="cartao-produto {% if p.oferta %}tem-oferta{% endif %}" data-categoria="{{ p.categoriaId }}">
+    {% if p.oferta %}<span class="selo-oferta">Oferta</span><span class="badge-desconto">-{{ p.desconto }}%</span>{% elif p.destaque %}<span class="badge-destaque">Destaque</span>{% endif %}
+    <div class="foto"><a href="/produto.php?id={{ p.id }}"><img src="{{ p.imagem }}" alt="{{ p.nome }}" loading="lazy" /></a></div>
+    <div class="corpo">
+      <span class="categoria-tag">{% include "icone_categoria.html" with id=p.categoriaId emoji=p.categoriaEmoji only %} {{ p.categoriaNome }}</span>
+      <h3><a href="/produto.php?id={{ p.id }}" style="color:inherit;">{{ p.nome }}</a></h3>
+      <p class="desc">{{ p.descricao }}</p>
+      <div class="precos">{% if p.oferta %}<span class="preco-antigo">R$ {{ p.precoNormal|floatformat:2 }}</span><span class="preco-promo">R$ {{ p.oferta.precoPromocional|floatformat:2 }}</span>{% else %}<span class="preco-normal">R$ {{ p.precoNormal|floatformat:2 }}</span>{% endif %}</div>
+    </div>
+    <div class="acoes">
+      <button type="button" class="btn btn-outline btn-sm botao-add-lista" data-add-lista="{{ p.id }}">+ Minha Lista</button>
+      <button type="button" class="botao-favorito" data-favorito="{{ p.id }}" aria-label="Favoritar" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg></button>
+    </div>
+  </div>

@@ -1,0 +1,179 @@
+{% extends "base.html" %}{% block content %}
+
+<div id="topo"></div>
+
+<!-- ===================== BANNER PRINCIPAL ===================== -->
+{% if banners %}<section class="hero" aria-label="Promoções em destaque">
+  <div class="hero-slides" id="hero-slides">
+    {% for b in banners %}
+      {% include "banner.html" %}
+    {% endfor %}
+  </div>
+  <div class="hero-dots" id="hero-dots">
+    {% for b in banners %}
+      <button data-i="{{ forloop.counter0 }}" class="{% if forloop.first %}ativo{% endif %}" aria-label="Ir para o slide {{ forloop.counter }}"></button>
+    {% endfor %}
+  </div>
+  <div class="hero-setas">
+    <button id="hero-anterior" aria-label="Slide anterior">&#8249;</button>
+    <button id="hero-proximo" aria-label="Próximo slide">&#8250;</button>
+  </div>
+</section>{% endif %}
+
+<nav class="categorias-mobile" aria-label="Explorar por categoria">
+  {% for c in categorias %}
+    <a href="/produtos.php?categoria={{ c.id }}">
+      {% include "icone_categoria.html" with id=c.id emoji=c.emoji only %}
+      {{ c.nome }}
+    </a>
+  {% endfor %}
+</nav>
+
+<!-- ===================== OFERTAS DO DIA ===================== -->
+<div class="faixa-ofertas">
+  <div class="container">
+    <span>🔥 <strong>Ofertas do dia</strong> terminam em:</span>
+    <div class="contador" aria-live="polite"><span id="ct-h">00</span>:<span id="ct-m">00</span>:<span id="ct-s">00</span></div>
+  </div>
+</div>
+
+<section class="secao" id="ofertas">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="eyebrow">Aproveite hoje</span>
+      <h2>🔥 Ofertas do Dia</h2>
+      <svg class="linha-etiqueta" viewBox="0 0 78 20"><path d="M2 10 L18 2 L38 2 L38 18 L18 18 Z"/><circle cx="10" cy="10" r="2.6"/><path d="M42 10h34M62 3l14 7-14 7"/></svg>
+      <p>Preços especiais, válidos por tempo limitado, nos produtos mais procurados.</p>
+    </div>
+    <div class="grade-produtos">{% for p in ofertas %}{% include "card.html" %}{% empty %}<p>Nenhuma oferta ativa no momento.</p>{% endfor %}</div>
+  </div>
+</section>
+
+{% if academia %}
+<section class="secao fundo-neutro" id="academia" aria-labelledby="titulo-academia">
+  <div class="container">
+    <div class="faixa-categoria-cabecalho">
+      <h2 id="titulo-academia">{% include "icone_categoria.html" with id="academia" emoji="🏋️" only %} Academia</h2>
+      <a href="/produtos.php?categoria=academia">Ver categoria completa &rarr;</a>
+    </div>
+    <div class="grade-produtos">{% for p in academia %}{% include "card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ===================== HIGIENE PESSOAL ===================== -->
+<section class="secao fundo-azul-claro" id="higiene-pessoal">
+  <div class="container">
+    <div class="faixa-categoria-cabecalho">
+      <h2>🧴 Higiene Pessoal</h2>
+      <a href="/produtos.php?categoria=higiene">Ver categoria completa &rarr;</a>
+    </div>
+    <div class="grade-produtos">{% for p in higiene %}{% include "card.html" %}{% empty %}<p>Em breve, novos produtos nesta categoria.</p>{% endfor %}</div>
+  </div>
+</section>
+
+<!-- ===================== BELEZA & PERFUMARIA ===================== -->
+<section class="secao" id="beleza-perfumaria">
+  <div class="container">
+    <div class="faixa-categoria-cabecalho">
+      <h2>💄 Beleza &amp; Perfumaria</h2>
+      <a href="/produtos.php?categoria=beleza">Ver categoria completa &rarr;</a>
+    </div>
+    <div class="grade-produtos">{% for p in beleza %}{% include "card.html" %}{% empty %}<p>Em breve, novos produtos nesta categoria.</p>{% endfor %}</div>
+  </div>
+</section>
+
+<!-- ===================== CABELOS ===================== -->
+<section class="secao fundo-azul-claro" id="cabelos">
+  <div class="container">
+    <div class="faixa-categoria-cabecalho">
+      <h2>💇 Cabelos</h2>
+      <a href="/produtos.php?categoria=cabelos">Ver categoria completa &rarr;</a>
+    </div>
+    <div class="grade-produtos">{% for p in cabelos %}{% include "card.html" %}{% empty %}<p>Em breve, novos produtos nesta categoria.</p>{% endfor %}</div>
+  </div>
+</section>
+
+<!-- ===================== BEBÊS ===================== -->
+<section class="secao" id="bebes">
+  <div class="container">
+    <div class="faixa-categoria-cabecalho">
+      <h2>👶 Bebês</h2>
+      <a href="/produtos.php?categoria=bebes">Ver categoria completa &rarr;</a>
+    </div>
+    <div class="grade-produtos">{% for p in bebes %}{% include "card.html" %}{% empty %}<p>Em breve, novos produtos nesta categoria.</p>{% endfor %}</div>
+  </div>
+</section>
+
+<!-- ===================== HIGIENE BUCAL ===================== -->
+<section class="secao fundo-azul-claro" id="higiene-bucal">
+  <div class="container">
+    <div class="faixa-categoria-cabecalho">
+      <h2>🦷 Higiene Bucal</h2>
+      <a href="/produtos.php?categoria=bucal">Ver categoria completa &rarr;</a>
+    </div>
+    <div class="grade-produtos">{% for p in bucal %}{% include "card.html" %}{% empty %}<p>Em breve, novos produtos nesta categoria.</p>{% endfor %}</div>
+  </div>
+</section>
+
+<!-- ===================== CATEGORIAS ===================== -->
+<section class="secao" id="categorias">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="eyebrow">Encontre rápido</span>
+      <h2>Todas as Categorias</h2>
+      <svg class="linha-etiqueta" viewBox="0 0 78 20"><path d="M2 10 L18 2 L38 2 L38 18 L18 18 Z"/><circle cx="10" cy="10" r="2.6"/><path d="M42 10h34M62 3l14 7-14 7"/></svg>
+    </div>
+    <div class="grade-categorias">
+      {% for c in categorias %}
+        <a class="cartao-categoria" href="/produtos.php?categoria={{ c.id }}">
+          <span class="icone-categoria">{% include "icone_categoria.html" with id=c.id emoji=c.emoji only %}</span>
+          <span>{{ c.nome }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRODUTOS EM DESTAQUE ===================== -->
+<section class="secao fundo-azul-claro" id="destaques">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="eyebrow">Selecionados para você</span>
+      <h2>⭐ Produtos em Destaque</h2>
+      <svg class="linha-etiqueta" viewBox="0 0 78 20"><path d="M2 10 L18 2 L38 2 L38 18 L18 18 Z"/><circle cx="10" cy="10" r="2.6"/><path d="M42 10h34M62 3l14 7-14 7"/></svg>
+    </div>
+    <div class="grade-produtos">{% for p in destaques %}{% include "card.html" %}{% empty %}<p>Nenhum produto em destaque no momento.</p>{% endfor %}</div>
+    <p style="text-align:center;margin-top:26px;"><a href="/produtos.php" class="btn btn-azul">Ver todos os produtos</a></p>
+  </div>
+</section>
+
+<!-- ===================== OUTROS PRODUTOS DE SAÚDE ===================== -->
+<section class="secao" id="outros-saude">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="eyebrow">Categoria secundária</span>
+      <h2>💊 Outros Produtos de Saúde</h2>
+      <svg class="linha-etiqueta" viewBox="0 0 78 20"><path d="M2 10 L18 2 L38 2 L38 18 L18 18 Z"/><circle cx="10" cy="10" r="2.6"/><path d="M42 10h34M62 3l14 7-14 7"/></svg>
+      <p>Vitaminas, suplementos e medicamentos de uso comum.</p>
+    </div>
+    <div class="grade-produtos">{% for p in outrosSaude %}{% include "card.html" %}{% empty %}<p>Em breve, novos produtos nesta categoria.</p>{% endfor %}</div>
+  </div>
+</section>
+
+<!-- ===================== SERVIÇOS ===================== -->
+<section class="secao fundo-azul-claro" id="servicos">
+  <div class="container">
+    {% include "servicos_bloco.html" %}
+  </div>
+</section>
+
+<!-- ===================== LOCALIZAÇÃO ===================== -->
+<section class="secao" id="localizacao">
+  <div class="container">
+    {% include "localizacao.html" %}
+  </div>
+</section>
+
+
+{% endblock %}
