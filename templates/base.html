@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1e3fc7" />
 {% include "favicon.html" %}
 <link rel="stylesheet" href="/assets/fonts/fontes.css" />
-<link rel="stylesheet" href="/assets/css/style.css?v=banners-1" />
+<link rel="stylesheet" href="/assets/css/style.css?v=lista-1" />
 {% if clienteAtual %}
 <meta name="csrf-token" content="{{ csrf_token }}" />
 {% endif %}
@@ -213,6 +213,10 @@
     <div class="gaveta-rodape">
       <p class="aviso-whatsapp-pendente" {% if whatsappConfigurado %}hidden{% endif %}>⚠️ Número de WhatsApp ainda não configurado pela farmácia.</p>
       <button type="button" class="btn btn-whatsapp btn-full" id="botao-enviar-lista" disabled>💬 Enviar pelo WhatsApp</button>
+      <div class="gaveta-opcoes">
+        <label class="opcao-esvaziar"><input type="checkbox" id="esvaziar-apos-enviar" checked> Esvaziar a lista depois de enviar</label>
+        <button type="button" class="link-limpar-lista" id="botao-limpar-lista" hidden>Limpar lista</button>
+      </div>
     </div>
   </div>
 </div>
@@ -237,7 +241,7 @@
 <script src="/assets/js/cookies.js"></script>
 <script src="/assets/js/sidebar.js"></script>
 <script src="/assets/js/conta.js"></script>
-<script src="/assets/js/minha-lista.js"></script>
+<script src="/assets/js/minha-lista.js?v=lista-1"></script>
 <script src="/assets/js/site.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-function visita(cliente, local, anterior) {
+function visita(cliente, local, anterior, esvaziar) {
   const dados = new Map([["farmarelaMinhaLista", JSON.stringify(local)]]);
   if (anterior) dados.set("farmarelaListaContaId", String(anterior));
   const eventos = {};
@@ -20,7 +20,9 @@ function visita(cliente, local, anterior) {
   };
   const document = {
     addEventListener: (evento, callback) => { eventos[evento] = callback; },
-    getElementById: id => id === "botao-enviar-lista" ? botao : null,
+    getElementById: id => id === "botao-enviar-lista" ? botao
+      : id === "esvaziar-apos-enviar" && esvaziar !== undefined ? {checked: esvaziar, addEventListener() {}}
+      : null,
     querySelectorAll: () => [],
     body: {addEventListener() {}}
   };
@@ -58,3 +60,19 @@ test("limpa os dados da conta após sair",async () => {
   assert.equal(dados.has("farmarelaMinhaLista"),false);
 });
 
+
+test("esvazia a lista (e a da conta) depois de abrir o WhatsApp",async () => {
+  const {eventos,dados,postagens} = visita({id:8,lista:[]},[{produtoId:1,quantidade:2}],null,true);
+  await eventos.DOMContentLoaded();
+  eventos.enviar();
+  assert.match(eventos.url.searchParams.get("text"),/Sabonete — 2 unidades/);
+  assert.deepEqual(JSON.parse(dados.get("farmarelaMinhaLista")),[]);
+  assert.equal(postagens.at(-1).dados.itens.length,0);
+});
+
+test("mantém a lista quando a opção de esvaziar está desmarcada",async () => {
+  const {eventos,dados} = visita(null,[{produtoId:1,quantidade:2}],null,false);
+  await eventos.DOMContentLoaded();
+  eventos.enviar();
+  assert.equal(JSON.parse(dados.get("farmarelaMinhaLista"))[0].quantidade,2);
+});

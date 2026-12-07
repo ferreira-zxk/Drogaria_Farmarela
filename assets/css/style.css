@@ -882,3 +882,10 @@ h1, h2, h3, h4 { font-family: var(--fonte-display); margin: 0; color: var(--titu
   .cabecalho-topo-interno { gap: 6px; padding-inline: 8px; }
   .marca-cabecalho-mobile { font-size: 1.1rem; }
 }
+
+/* Minha Lista — opções de limpeza no rodapé da gaveta */
+.gaveta-opcoes { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 0.82rem; }
+.opcao-esvaziar { display: inline-flex; align-items: center; gap: 8px; color: var(--tinta-suave); font-weight: 600; cursor: pointer; min-height: 32px; }
+.opcao-esvaziar input { width: 18px; height: 18px; accent-color: var(--azul-700); margin: 0; }
+.link-limpar-lista { background: none; border: none; padding: 6px 0; min-height: 32px; color: var(--alerta, var(--vermelho-escuro)); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.link-limpar-lista[hidden] { display: none; }

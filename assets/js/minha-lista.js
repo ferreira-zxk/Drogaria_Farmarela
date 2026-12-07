@@ -243,6 +243,47 @@
   function atualizarBotaoWhatsapp(qtd) {
     const btn = document.getElementById("botao-enviar-lista");
     if (btn) btn.disabled = qtd === 0 || !configFarmacia.whatsappConfigurado;
+    const limpar = document.getElementById("botao-limpar-lista");
+    if (limpar) limpar.hidden = qtd === 0;
+  }
+
+  // ----------------------------------------------------------- limpar lista
+  // Esvazia a lista no navegador e, se houver conta, também no servidor
+  // (na hora, sem esperar o atraso normal), para ela não voltar ao recarregar.
+  function limparLista() {
+    salvarLista([]);
+    enviarAgora();
+    renderGaveta();
+    atualizarBotoesAddNoDOM();
+  }
+
+  // Preferência "Esvaziar a lista depois de enviar": vem marcada e fica
+  // lembrada neste aparelho (localStorage, porque vale para as próximas visitas).
+  const CHAVE_ESVAZIAR = "farmarelaEsvaziarAposEnviar";
+
+  function deveEsvaziarAposEnviar() {
+    const caixa = document.getElementById("esvaziar-apos-enviar");
+    return caixa ? caixa.checked : true;
+  }
+
+  function prepararOpcoesDeLimpeza() {
+    const caixa = document.getElementById("esvaziar-apos-enviar");
+    if (caixa) {
+      try {
+        const salvo = localStorage.getItem(CHAVE_ESVAZIAR);
+        if (salvo !== null) caixa.checked = salvo === "1";
+      } catch { /* armazenamento indisponível: fica o padrão (marcado) */ }
+      caixa.addEventListener("change", () => {
+        try { localStorage.setItem(CHAVE_ESVAZIAR, caixa.checked ? "1" : "0"); } catch { /* */ }
+      });
+    }
+    const botao = document.getElementById("botao-limpar-lista");
+    if (botao) {
+      botao.addEventListener("click", () => {
+        if (totalItens() === 0) return;
+        if (window.confirm("Remover todos os produtos da sua lista?")) limparLista();
+      });
+    }
   }
 
   function montarMensagemWhatsapp() {
@@ -329,6 +370,8 @@
     document.querySelectorAll("[data-abrir-lista]").forEach((b) => b.addEventListener("click", abrirGaveta));
     document.querySelectorAll("[data-fechar-lista]").forEach((b) => b.addEventListener("click", fecharGaveta));
 
+    prepararOpcoesDeLimpeza();
+
     const btnEnviar = document.getElementById("botao-enviar-lista");
     if (btnEnviar) {
       btnEnviar.addEventListener("click", () => {
@@ -368,6 +411,8 @@
     const numero = (configFarmacia.whatsapp || "").replace(/\D/g, "");
     const link = `https://wa.me/${numero}?text=${encodeURIComponent(montarMensagemWhatsapp())}`;
     window.open(link, "_blank", "noopener");
+    // A mensagem já foi montada no link acima, então dá para esvaziar com segurança.
+    if (deveEsvaziarAposEnviar()) limparLista();
   }
 
   function verificarDistanciaEEnviar() {
@@ -402,5 +447,5 @@
     );
   }
 
-  window.MinhaLista = { adicionarProduto, totalItens, atualizarBotoesAddNoDOM };
+  window.MinhaLista = { adicionarProduto, totalItens, atualizarBotoesAddNoDOM, limparLista };
 })();
