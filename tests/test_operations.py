@@ -103,3 +103,18 @@ class HostAndHealth(TestCase):
     def test_host_invalido_responde_400_sem_erro_500(self):
         r = self.client.get("/", HTTP_HOST="invasor.example")
         self.assertEqual(r.status_code, 400)
+
+
+class AdminLoginByEmail(TestCase):
+    def test_admin_entra_com_usuario_ou_email(self):
+        Pessoa.objects.create_superuser("davi", "Davi@Example.org", "Farma!Confresa2026")
+        for ident in ("davi", "davi@example.org"):
+            c = self.client_class()
+            r = c.post("/admin/login.php", {"identificador": ident, "senha": "Farma!Confresa2026"})
+            self.assertEqual(r.status_code, 302, ident)
+            self.assertEqual(r["Location"], "/admin/dashboard.php")
+
+    def test_cliente_nao_entra_pelo_login_do_admin(self):
+        Pessoa.objects.create_user("x" * 32, "ana@example.org", "UmaSenha!48")
+        r = self.client.post("/admin/login.php", {"identificador": "ana@example.org", "senha": "UmaSenha!48"})
+        self.assertEqual(r.status_code, 200)

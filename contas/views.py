@@ -65,13 +65,15 @@ def signin(request, staff=False):
         ident = form.cleaned_data["identificador"]
         if limited(request, "login", ident):
             return slowdown()
+        # O formulário anuncia "E-mail ou usuário". Clientes entram só pelo e-mail
+        # (o username deles é um UUID interno); operadores podem usar qualquer um.
         username = (
-            ident
-            if staff
-            else Pessoa.objects.filter(email__iexact=ident, is_staff=False)
+            Pessoa.objects.filter(email__iexact=ident, is_staff=staff)
             .values_list("username", flat=True)
             .first()
         )
+        if staff and not username:
+            username = ident
         user = authenticate(
             request, username=username or "", password=form.cleaned_data["senha"]
         )
