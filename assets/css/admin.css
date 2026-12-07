@@ -150,3 +150,24 @@ body { background: var(--neutro-bg); }
   .vencimento-preco { font-size: .85rem; }
   .vencimento-seta { display: none; }
 }
+
+/* --- Clientes: barra de busca + exportação --- */
+.busca-clientes { display: flex; align-items: center; gap: 12px; flex: 1 1 460px; max-width: 640px; }
+.campo-busca { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+.campo-busca svg { position: absolute; left: 16px; color: var(--tinta-suave); pointer-events: none; }
+.campo-busca input {
+  width: 100%; min-height: 48px; padding: 10px 16px 10px 46px; font: inherit;
+  background: #f4f6fb; color: var(--tinta); border: 1.5px solid var(--linha); border-radius: 12px;
+}
+.campo-busca input::placeholder { color: #7b86a0; }
+.campo-busca input:focus { outline: none; border-color: var(--azul-500); background: #fff; box-shadow: 0 0 0 3px rgba(62, 99, 232, .15); }
+.busca-clientes .btn-azul { min-height: 48px; box-shadow: 0 8px 18px -8px rgba(30, 63, 199, .55); }
+.btn-exportar { min-height: 48px; background: #fff7dc; color: var(--titulo, var(--azul-900)); border-color: var(--amarelo); }
+.btn-exportar:hover { background: #ffefb8; }
+[data-tema=escuro] .campo-busca input:focus { background: #121c2c; }
+[data-tema=escuro] .btn-exportar { background: #3a3120; color: #ffe39a; border-color: #b8901f; }
+[data-tema=escuro] .btn-exportar:hover { background: #4a3d22; }
+@media (max-width: 600px) {
+  .busca-clientes { flex-basis: 100%; }
+  .btn-exportar { width: 100%; }
+}
