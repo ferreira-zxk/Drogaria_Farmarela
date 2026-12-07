@@ -105,18 +105,25 @@ def signup(request):
     if request.method == "POST" and form.is_valid():
         try:
             with transaction.atomic():
-                form.save()
+                user = form.save()
         except IntegrityError as error:
             if (
                 getattr(getattr(error.__cause__, "diag", None), "constraint_name", None)
                 != "email_unico"
             ):
                 raise
-        messages.success(
-            request,
-            "Continue com seu e-mail e senha. Se precisar, use a recuperação de acesso.",
-        )
-        return redirect("/entrar.php")
+            # E-mail já cadastrado: nenhuma conta nova foi criada, então não há
+            # com quem entrar. Manda para o login, onde a pessoa usa a senha dela
+            # ou a recuperação de acesso.
+            messages.info(
+                request,
+                "Este e-mail já tem cadastro. Entre com sua senha ou use a recuperação de acesso.",
+            )
+            return redirect("/entrar.php")
+        # Conta criada: já entra direto, sem pedir e-mail e senha de novo.
+        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+        messages.success(request, "Conta criada! Você já está conectado.")
+        return redirect("/minha-conta.php")
     return render(request, "reset.html", {"form": form, "signup": True})
 
 

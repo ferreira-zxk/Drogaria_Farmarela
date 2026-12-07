@@ -102,9 +102,17 @@ class StoreTests(TestCase):
         self.client.post("/cadastro.php", data)
         self.assertFalse(Pessoa.objects.filter(email__iexact=data["email"]).exists())
         data["consentimento"] = "on"
-        self.assertRedirects(self.client.post("/cadastro.php", data), "/entrar.php")
-        self.assertRedirects(self.client.post("/cadastro.php", data), "/entrar.php")
+        # Cadastro novo já entra direto na conta.
+        self.assertRedirects(
+            self.client.post("/cadastro.php", data), "/minha-conta.php"
+        )
         u = Pessoa.objects.get(email="maria@example.org")
+        self.assertEqual(int(self.client.session["_auth_user_id"]), u.pk)
+        # E-mail repetido não cria outra conta nem conecta: vai para o login.
+        self.client.post("/sair.php")
+        self.assertRedirects(self.client.post("/cadastro.php", data), "/entrar.php")
+        self.assertNotIn("_auth_user_id", self.client.session)
+        self.assertEqual(Pessoa.objects.filter(email__iexact=data["email"]).count(), 1)
         self.assertTrue(u.check_password(data["senha"]))
         self.client.post("/sair.php")
         res = self.client.post(
