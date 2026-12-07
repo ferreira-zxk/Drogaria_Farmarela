@@ -1,6 +1,6 @@
 from django.contrib.auth.views import PasswordResetConfirmView
 from django.urls import path
-from django.views.generic import TemplateView
+from django.views.generic import RedirectView, TemplateView
 
 from catalogo import views as catalog
 from contas import views as accounts
@@ -11,6 +11,7 @@ handler400 = "config.security.bad_request"
 urlpatterns = [
     path("", catalog.page),
     path("health/", catalog.health),
+    path("favicon.ico", RedirectView.as_view(url="/assets/icons/favicon.ico", permanent=True)),
     path("uploads/<path:path>", catalog.media),
     path("api/produtos/", catalog.list_products),
     path("api/busca.php", catalog.search),
