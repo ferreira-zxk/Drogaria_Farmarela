@@ -361,7 +361,8 @@
       "link": "#ofertas",
       "cor": "azul",
       "ordem": 1,
-      "status": "ativo"
+      "status": "ativo",
+      "imagem": "assets/img/banners/ofertas-do-dia-azul.webp"
     },
     {
       "titulo": "SEMANA DE OFERTAS",
@@ -370,7 +371,8 @@
       "link": "#destaques",
       "cor": "vermelho",
       "ordem": 2,
-      "status": "ativo"
+      "status": "ativo",
+      "imagem": "assets/img/banners/semana-de-ofertas-vermelho.webp"
     },
     {
       "titulo": "CUIDE DE VOCÊ",
@@ -379,7 +381,8 @@
       "link": "#categorias",
       "cor": "amarelo",
       "ordem": 3,
-      "status": "ativo"
+      "status": "ativo",
+      "imagem": "assets/img/banners/cuide-de-voce-amarelo.webp"
     }
   ],
   "ofertas": [
