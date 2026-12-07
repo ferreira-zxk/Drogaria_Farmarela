@@ -181,3 +181,10 @@ body { background: var(--neutro-bg); }
 [data-tema=escuro] .aviso-erro { background: #4a1f22; color: #ffd2cd; }
 [data-tema=escuro] .form-painel .errorlist { color: var(--alerta); }
 [data-tema=escuro] .form-painel [aria-invalid=true] { border-color: var(--alerta); }
+
+/* Configurações: bloco de backup */
+.bloco-backup { margin-top: 18px; background: #fff; border: 1.5px solid var(--linha); border-radius: var(--raio); padding: 22px 26px; max-width: 720px; }
+.bloco-backup h2 { font-size: 1.05rem; margin-bottom: 6px; }
+.bloco-backup p { margin: 0 0 10px; color: var(--tinta-suave); font-size: .88rem; }
+.bloco-backup .aviso-backup { color: var(--tinta); font-weight: 700; }
+[data-tema=escuro] .bloco-backup { background: var(--superficie); }

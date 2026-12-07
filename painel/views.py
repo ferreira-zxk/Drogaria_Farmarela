@@ -1,5 +1,8 @@
 import csv
+import gzip
+import os
 import secrets
+import tempfile
 from urllib.parse import urlencode
 from datetime import timedelta
 from uuid import uuid4
@@ -9,15 +12,16 @@ from django.contrib import messages
 from django.core import signing
 from django.core.exceptions import PermissionDenied
 from django.core.files.storage import default_storage
+from django.core.management import call_command
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
 from django.db.models.deletion import ProtectedError
-from django.http import Http404, HttpResponse
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
 
 from catalogo.models import Banner, Categoria, Configuracao, Oferta, Produto
 from contas.models import Pessoa, Tentativa
@@ -293,3 +297,41 @@ def export(request):
         writer.writerow([safe(u.first_name), safe(u.email), link])
     audit(request, "clientes", "exportar")
     return response
+
+
+# Tudo o que o site guarda no banco: catálogo, configurações, imagens enviadas
+# (ArquivoMidia), clientes com listas e favoritos, administradores e o histórico.
+# Fica de fora só o contador de tentativas de login (temporário).
+BACKUP_APPS = ["catalogo", "contas", "painel"]
+BACKUP_EXCLUIR = ["contas.tentativa"]
+
+
+@require_POST
+def backup(request):
+    """Baixa uma cópia completa do banco (.json.gz), restaurável com
+    `python manage.py restaurar_backup ARQUIVO --confirmar`.
+
+    Só o administrador principal: o arquivo contém dados pessoais dos clientes
+    e os hashes das senhas.
+    """
+    if not request.user.is_authenticated or not request.user.is_superuser:
+        raise PermissionDenied
+    arquivo = tempfile.NamedTemporaryFile(suffix=".json.gz", delete=False)
+    arquivo.close()
+    try:
+        with gzip.open(arquivo.name, "wt", encoding="utf-8") as saida:
+            call_command(
+                "dumpdata",
+                *BACKUP_APPS,
+                exclude=BACKUP_EXCLUIR,
+                natural_foreign=True,
+                stdout=saida,
+            )
+        conteudo = open(arquivo.name, "rb")
+    finally:
+        os.unlink(arquivo.name)  # o arquivo aberto continua legível até o fim do envio
+    audit(request, "configuracoes", "backup")
+    nome = f"farmarela-backup-{timezone.localtime():%Y-%m-%d-%H%M}.json.gz"
+    resposta = FileResponse(conteudo, as_attachment=True, filename=nome)
+    resposta["Cache-Control"] = "private, no-store"
+    return resposta

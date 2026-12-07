@@ -36,6 +36,7 @@ urlpatterns = [
     path("admin/logout.php", accounts.signout),
     path("admin/perfil.php", accounts.password),
     path("admin/clientes-exportar.php", dashboard.export),
+    path("admin/backup.php", dashboard.backup),
 ]
 urlpatterns += [
     path(k + ".php", catalog.page, {"pagina": k})

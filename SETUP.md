@@ -63,6 +63,24 @@ Se o legado usava uma chave externa para links de descadastro, forneça o valor 
 
 Antes de liberar o tráfego, compare totais, preços, vigências, imagens de produtos, consentimentos, favoritos e quantidades em contas autorizadas para homologação. Retire a credencial de leitura de LEGACY_DATABASE_URL após o corte.
 
+## Backup pelo painel (recomendado no Render gratuito)
+
+O banco gratuito do Render não tem backup e é apagado 30 dias depois de criado (mais 14 de carência). Por isso o próprio site gera a cópia:
+
+1. Entre no painel com o administrador principal e abra **Configurações › Backup do site**.
+2. Clique em **Baixar backup**. Vem um arquivo `farmarela-backup-AAAA-MM-DD-HHMM.json.gz` com produtos, ofertas, banners, configurações, imagens enviadas, clientes, listas, favoritos, administradores e histórico.
+3. Guarde fora do computador do dia a dia (ex.: pasta privada no Google Drive). O arquivo tem dados pessoais dos clientes e os hashes das senhas: não compartilhe.
+
+Faça um backup por semana e sempre antes de recriar o banco.
+
+**Restaurar** (num banco novo, já com `migrate` aplicado). Isto apaga os dados atuais do banco de destino e põe os do arquivo; se algo der errado no meio, nada muda:
+
+```powershell
+python manage.py restaurar_backup farmarela-backup-AAAA-MM-DD-HHMM.json.gz --confirmar
+```
+
+Para restaurar no Render a partir do seu computador, use a **External Database URL** do banco novo em `DATABASE_URL` e libere temporariamente o seu IP em **Networking › Access Control** do banco. Remova o IP depois.
+
 ## Backup, restauração e retorno ao legado
 
 Use o pg_dump da versão do servidor ou mais recente. Grave os backups fora da pasta do projeto, em armazenamento protegido. Em PowerShell, `-f` preserva o formato binário do arquivo.

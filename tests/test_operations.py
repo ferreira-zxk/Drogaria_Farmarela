@@ -1,3 +1,4 @@
+import os
 from datetime import timedelta
 from urllib.parse import urlsplit
 
@@ -159,3 +160,71 @@ class Endurecimento(TestCase):
                 resposta = cliente.get("/sobre.php")
         self.assertEqual(resposta.status_code, 500)
         self.assertIn("falha de teste", "\n".join(log.output))
+
+
+class BackupDoSite(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("carregar_exemplo")
+        cls.owner = Pessoa.objects.create_superuser("dona", "dona@example.org", "Initial!456")
+        cls.operador = Pessoa.objects.create_user("op3", "op3@example.org", "Inicial!123", is_staff=True)
+        cls.cliente = Pessoa.objects.create_user(
+            "cli3", "cli3@example.org", "Inicial!123", first_name="Bia", telefone="(66) 90000-0000"
+        )
+
+    def test_backup_e_restauracao_completos(self):
+        import gzip
+        import tempfile
+
+        from catalogo.models import ArquivoMidia, Oferta, Produto
+        from contas.models import Favorito, Item
+
+        produto = Produto.objects.first()
+        Item.objects.create(cliente=self.cliente, produto=produto, quantidade=3)
+        Favorito.objects.create(cliente=self.cliente, produto=produto)
+        ArquivoMidia.objects.create(nome="produtos/foto.webp", dados=b"\x00\xffimagem")
+        antes = {
+            "produtos": Produto.objects.count(),
+            "ofertas": Oferta.objects.count(),
+            "banners": Banner.objects.count(),
+            "config": Configuracao.objects.count(),
+            "pessoas": Pessoa.objects.count(),
+        }
+
+        self.client.force_login(self.operador)
+        self.assertEqual(self.client.post("/admin/backup.php").status_code, 403)
+        self.client.force_login(self.owner)
+        self.assertEqual(self.client.get("/admin/backup.php").status_code, 405)
+        self.assertContains(self.client.get("/admin/configuracoes.php"), "Baixar backup")
+        resposta = self.client.post("/admin/backup.php")
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn("farmarela-backup-", resposta["Content-Disposition"])
+        dados = b"".join(resposta.streaming_content)
+        self.assertIn(b"cli3@example.org", gzip.decompress(dados))
+        self.assertTrue(Atividade.objects.filter(acao="backup").exists())
+
+        with tempfile.NamedTemporaryFile(suffix=".json.gz", delete=False) as f:
+            f.write(dados)
+        Produto.objects.all().update(nome="ALTERADO")
+        self.cliente.delete()
+        with self.assertRaises(Exception):
+            call_command("restaurar_backup", f.name)  # sem --confirmar não faz nada
+        call_command("restaurar_backup", f.name, confirmar=True, stdout=open(os.devnull, "w"))
+
+        self.assertEqual(
+            antes,
+            {
+                "produtos": Produto.objects.count(),
+                "ofertas": Oferta.objects.count(),
+                "banners": Banner.objects.count(),
+                "config": Configuracao.objects.count(),
+                "pessoas": Pessoa.objects.count(),
+            },
+        )
+        self.assertFalse(Produto.objects.filter(nome="ALTERADO").exists())
+        cliente = Pessoa.objects.get(email="cli3@example.org")
+        self.assertTrue(cliente.check_password("Inicial!123"))
+        self.assertEqual(Item.objects.get(cliente=cliente).quantidade, 3)
+        self.assertTrue(Favorito.objects.filter(cliente=cliente).exists())
+        self.assertEqual(bytes(ArquivoMidia.objects.get(pk="produtos/foto.webp").dados), b"\x00\xffimagem")
+        os.unlink(f.name)
