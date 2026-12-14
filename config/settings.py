@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -64,6 +65,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "config.security.LimiteAcessos",
     "django.contrib.messages.middleware.MessageMiddleware",
     "contas.middleware.PasswordChange",
     "contas.middleware.PainelInativo",
@@ -118,6 +120,11 @@ PASSWORD_HASHERS = [
 ]
 MIDDLEWARE.append("django.middleware.clickjacking.XFrameOptionsMiddleware")
 CSRF_HEADER_NAME = "HTTP_X_CSRF_TOKEN"
+# Acessos por minuto, por IP, de quem não está logado (config.security.LimiteAcessos).
+# 0 desliga. Nos testes fica desligado, salvo quando o próprio teste o liga.
+LIMITE_ACESSOS_POR_MINUTO = (
+    0 if sys.argv[1:2] == ["test"] else int(os.getenv("LIMITE_ACESSOS_POR_MINUTO", "120"))
+)
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation." + name}
     for name in (

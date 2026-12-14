@@ -50,6 +50,13 @@ def client_ip(request):
     return request.META.get("REMOTE_ADDR", "")
 
 
+# Tentativas permitidas por janela de 10 minutos. A 6ª tentativa com o mesmo
+# e-mail/usuário é bloqueada. O limite por IP é maior porque, atrás de redes
+# compartilhadas (Wi-Fi público, operadora móvel), vários clientes usam o mesmo IP.
+LIMITE_POR_CONTA = 5
+LIMITE_POR_IP = 40
+
+
 def limited(request, group, identity=""):
     keys = [group + ":" + salted_hmac(group, client_ip(request)).hexdigest()]
     if identity:
@@ -63,7 +70,9 @@ def limited(request, group, identity=""):
                 bucket.inicio, bucket.total = now, 0
             bucket.total += 1
             bucket.save()
-            blocked |= bucket.total > (8 if ":id:" in key else 40)
+            blocked |= bucket.total > (
+                LIMITE_POR_CONTA if ":id:" in key else LIMITE_POR_IP
+            )
     return blocked
 
 

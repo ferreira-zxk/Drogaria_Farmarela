@@ -216,10 +216,14 @@ class StoreTests(TestCase):
             403,
         )
         self.client.logout()
-        for _ in range(9):
+        for _ in range(5):
             response = self.client.post(
                 "/entrar.php", {"identificador": self.u.email, "senha": "incorreta"}
             )
+        self.assertEqual(response.status_code, 200)
+        response = self.client.post(
+            "/entrar.php", {"identificador": self.u.email, "senha": "incorreta"}
+        )
         self.assertEqual(response.status_code, 429)
 
     def test_limiter_separa_visitantes_atras_do_proxy(self):
@@ -449,3 +453,48 @@ class MigrationTests(TestCase):
         self.assertNotIn("bcrypt$", Pessoa.objects.get(is_staff=True).password)
         with self.assertRaises(CommandError):
             call_command("importar_legado", fuso="UTC", aplicar=True)
+
+
+class LimiteAcessosTests(TestCase):
+    """Limite de acessos por minuto, por IP, para quem não está logado."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.cliente = Pessoa.objects.create_user(
+            username="limite", email="limite@example.org", password="SenhaForte!2026"
+        )
+
+    def setUp(self):
+        from django.core.cache import cache
+
+        cache.clear()
+
+    @override_settings(LIMITE_ACESSOS_POR_MINUTO=3)
+    def test_bloqueia_depois_do_limite(self):
+        for _ in range(3):
+            self.assertNotEqual(self.client.get("/produtos.php").status_code, 429)
+        bloqueado = self.client.get("/produto.php?id=1")
+        self.assertEqual(bloqueado.status_code, 429)
+        self.assertIn("Retry-After", bloqueado)
+        # A API de busca conta no mesmo limite.
+        self.assertEqual(self.client.get("/api/busca.php?q=a").status_code, 429)
+
+    @override_settings(LIMITE_ACESSOS_POR_MINUTO=3)
+    def test_outro_ip_nao_e_afetado(self):
+        for _ in range(4):
+            self.client.get("/produtos.php", REMOTE_ADDR="203.0.113.1")
+        outro = self.client.get("/produtos.php", REMOTE_ADDR="203.0.113.2")
+        self.assertEqual(outro.status_code, 200)
+
+    @override_settings(LIMITE_ACESSOS_POR_MINUTO=3)
+    def test_fotos_e_health_ficam_de_fora(self):
+        for _ in range(5):
+            self.assertNotEqual(self.client.get("/health/").status_code, 429)
+            self.assertNotEqual(self.client.get("/uploads/nada.webp").status_code, 429)
+        self.assertEqual(self.client.get("/produtos.php").status_code, 200)
+
+    @override_settings(LIMITE_ACESSOS_POR_MINUTO=3)
+    def test_cliente_logado_nao_e_limitado(self):
+        self.client.force_login(self.cliente)
+        for _ in range(6):
+            self.assertEqual(self.client.get("/produtos.php").status_code, 200)
