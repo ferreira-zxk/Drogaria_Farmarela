@@ -498,3 +498,46 @@ class LimiteAcessosTests(TestCase):
         self.client.force_login(self.cliente)
         for _ in range(6):
             self.assertEqual(self.client.get("/produtos.php").status_code, 200)
+
+
+class SenhaAtualLimiteTests(TestCase):
+    """Minha conta e Excluir conta: no máximo 5 senhas erradas a cada 10 minutos."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.cliente = Pessoa.objects.create_user(
+            username="senhaatual", email="senhaatual@example.org", password="SenhaForte!2026"
+        )
+
+    def setUp(self):
+        self.client.force_login(self.cliente)
+
+    def test_excluir_bloqueia_na_sexta_tentativa(self):
+        for _ in range(5):
+            self.assertEqual(self.client.post("/excluir/", {"senha": "errada"}).status_code, 403)
+        # Mesmo com a senha certa, a 6ª tentativa é recusada e a conta continua lá.
+        r = self.client.post("/excluir/", {"senha": "SenhaForte!2026"})
+        self.assertEqual(r.status_code, 429)
+        self.assertTrue(Pessoa.objects.filter(pk=self.cliente.pk).exists())
+
+    def test_minha_conta_e_excluir_dividem_o_limite(self):
+        dados = {
+            "first_name": "Teste",
+            "email": "senhaatual@example.org",
+            "telefone": "66999990000",
+            "senha": "errada",
+        }
+        for _ in range(3):
+            self.client.post("/minha-conta.php", dados)
+        for _ in range(2):
+            self.client.post("/excluir/", {"senha": "errada"})
+        self.assertEqual(self.client.post("/minha-conta.php", dados).status_code, 429)
+
+    def test_senha_certa_zera_o_contador(self):
+        for _ in range(4):
+            self.client.post("/excluir/", {"senha": "errada"})
+        dados = {"first_name": "Teste", "email": "senhaatual@example.org", "telefone": "66999990000"}
+        r = self.client.post("/minha-conta.php", dict(dados, senha="SenhaForte!2026"))
+        self.assertNotEqual(r.status_code, 429)
+        for _ in range(5):
+            self.assertEqual(self.client.post("/excluir/", {"senha": "errada"}).status_code, 403)

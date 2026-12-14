@@ -82,6 +82,24 @@ def slowdown():
     )
 
 
+def confere_senha_atual(request):
+    """Confere a senha atual pedida em Minha conta e em Excluir conta.
+
+    As duas telas dividem o mesmo limite (LIMITE_POR_CONTA a cada 10 minutos),
+    para quem estiver com a sessão de outra pessoa não poder testar senhas à
+    vontade. Devolve None se a senha confere, "bloqueado" ou "errada".
+    """
+    identity = str(request.user.pk)
+    if limited(request, "senha-atual", identity):
+        return "bloqueado"
+    if not request.user.check_password(request.POST.get("senha", "")):
+        return "errada"
+    Tentativa.objects.filter(
+        chave="senha-atual:id:" + salted_hmac("senha-atual", identity).hexdigest()
+    ).delete()
+    return None
+
+
 def form_page(request, form, title, **ctx):
     return render(request, "form.html", dict(form=form, title=title, **ctx))
 
@@ -162,7 +180,10 @@ def account(request):
         return redirect("/admin/dashboard.php")
     form = Profile(request.POST or None, instance=request.user)
     if request.method == "POST" and form.is_valid():
-        if not request.user.check_password(request.POST.get("senha", "")):
+        resultado = confere_senha_atual(request)
+        if resultado == "bloqueado":
+            return slowdown()
+        if resultado == "errada":
             form.add_error(None, "Confirme sua senha atual.")
         else:
             try:
@@ -197,9 +218,12 @@ def password(request):
 @login_required
 @require_POST
 def delete_account(request):
-    if request.user.is_staff or not request.user.check_password(
-        request.POST.get("senha", "")
-    ):
+    if request.user.is_staff:
+        raise PermissionDenied
+    resultado = confere_senha_atual(request)
+    if resultado == "bloqueado":
+        return slowdown()
+    if resultado == "errada":
         raise PermissionDenied
     with transaction.atomic():
         u = request.user
